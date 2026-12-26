@@ -1,0 +1,6 @@
+/* Kim ne iş yapar: adın yanında parantez içinde yazar. Adında mesleği zaten geçenler burada yok. */
+const MES={'Topal Zekeriya':'kantarcı','Hallaç Kerim':'yorgancı','Küçük Asım':'mahallenin çocuğu','Uykucu Kâmil':'işsiz','Müneccim Vahap':'falcı','Hamur Teyze':'hamur işi yapar','Kapıcı Lütfi':'kapı bekçisi','İlmek Nene':'halı dokur','Emekli Cellat Halim':'şimdi bahçıvan','Eşikçi Numan':'eşik bekçisi','Yıldızcı Banu':'yıldız gözler','Kör Hattat İshak':'güzel yazı ustası','Sınırcı Ma Ling':'sınır bekçisi','Kozacı Nurbibi':'ipek böceği yetiştirir','Kusurcu Rıfat':'kusurlu mal alır',Muhtesip:'çarşı denetçisi',Tellal:'haberci'};
+{const ko=(l,t)=>{for(const q of l)if(q&&q.ad&&!MES[q.ad])MES[q.ad]=t};
+for(const s in TUC)for(const[k,t]of[['K','kumaşçı'],['B','baharatçı'],['Z','zanaatkâr'],['M','kuyumcu']])ko([TUC[s][k]],t);
+ko(Object.values(TCR),'gezgin tüccar');ko(Object.values(DUS2),'dokuma ustası');ko(Object.values(DUS3),'demirci');ko(Object.values(DUS4),'taş ustası');ko(Object.values(DUS5),'cam ustası');ko(Object.values(DUS6),'çay ustası');ko(DTZ,'tezgâhtar');ko(KBT,'kervanbaşı');for(const q of INS)MES[q.ad]??=kc(q.kim)}
+const mesB=ad=>MES[ad]?`${ad} <small class="mes">(${MES[ad]})</small>`:ad;
