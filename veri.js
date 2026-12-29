@@ -4,12 +4,12 @@ const MAL={kumas:{ad:'Kumaş',f:14,c:0x2f6db5,e:'K'},ipek:{ad:'İpek',f:62,c:0xc
  baharat:{ad:'Baharat',f:26,c:0xd9742b,e:'B'},cay:{ad:'Çay',f:19,c:0x55702f,e:'B'},meyve:{ad:'Kuruyemiş',f:9,c:0x8a5a2c,e:'B'},
  cam:{ad:'Cam',f:31,c:0x57c1c9,e:'Z'},bakir:{ad:'Bakır',f:21,c:0xb8693a,e:'Z'},kagit:{ad:'Kâğıt',f:28,c:0xe9dfc0,e:'Z'},
  sabun:{ad:'Sabun',f:8,c:0x7d9a4a,e:'M'},lazurit:{ad:'Lazurit',f:95,c:0x2438a8,e:'M'},inci:{ad:'İnci',f:80,c:0xf3eee6,e:'M'}};
-const SEH={halep:{ad:'Halep',x:-84,z:-14,u:{kumas:.62,sabun:.6,cam:.65},i:{ipek:1.9,kagit:1.8,baharat:1.4,lazurit:1.6,cay:1.8,hali:1.4}},
- bagdat:{ad:'Bağdat',x:-60,z:24,u:{baharat:.6,inci:.65,kagit:.8},i:{hali:1.5,ipek:1.7,bakir:1.5,cam:1.45,kumas:1.5,cay:1.6,sabun:1.4}},
- tebriz:{ad:'Tebriz',x:-32,z:-25,u:{hali:.62,meyve:.6,bakir:.68},i:{baharat:1.55,kumas:1.6,inci:1.5,ipek:1.5,sabun:1.9,cam:1.4}},
- isfahan:{ad:'İsfahan',x:3,z:27,u:{bakir:.7,hali:.72,meyve:.75},i:{inci:1.6,kagit:1.6,lazurit:1.4,cay:1.5,sabun:2.1,kumas:1.7,baharat:1.35}},
- semerkant:{ad:'Semerkant',x:37,z:-21,u:{kagit:.58,lazurit:.62,meyve:.7},i:{kumas:2,cam:1.9,inci:1.85,baharat:1.75,hali:1.6,sabun:2.4}},
- kasgar:{ad:'Kaşgar',x:82,z:9,u:{ipek:.55,cay:.55,lazurit:.85},i:{cam:2.3,hali:2,sabun:2.8,inci:2.1,bakir:1.9,baharat:1.9,kumas:2.1}}};
+const SEH={halep:{ad:'Halep',x:HY.S.halep[0],z:HY.S.halep[1],u:{kumas:.62,sabun:.6,cam:.65},i:{ipek:1.9,kagit:1.8,baharat:1.4,lazurit:1.6,cay:1.8,hali:1.4}},
+ bagdat:{ad:'Bağdat',x:HY.S.bagdat[0],z:HY.S.bagdat[1],u:{baharat:.6,inci:.65,kagit:.8},i:{hali:1.5,ipek:1.7,bakir:1.5,cam:1.45,kumas:1.5,cay:1.6,sabun:1.4}},
+ tebriz:{ad:'Tebriz',x:HY.S.tebriz[0],z:HY.S.tebriz[1],u:{hali:.62,meyve:.6,bakir:.68},i:{baharat:1.55,kumas:1.6,inci:1.5,ipek:1.5,sabun:1.9,cam:1.4}},
+ isfahan:{ad:'İsfahan',x:HY.S.isfahan[0],z:HY.S.isfahan[1],u:{bakir:.7,hali:.72,meyve:.75},i:{inci:1.6,kagit:1.6,lazurit:1.4,cay:1.5,sabun:2.1,kumas:1.7,baharat:1.35}},
+ semerkant:{ad:'Semerkant',x:HY.S.semerkant[0],z:HY.S.semerkant[1],u:{kagit:.58,lazurit:.62,meyve:.7},i:{kumas:2,cam:1.9,inci:1.85,baharat:1.75,hali:1.6,sabun:2.4}},
+ kasgar:{ad:'Kaşgar',x:HY.S.kasgar[0],z:HY.S.kasgar[1],u:{ipek:.55,cay:.55,lazurit:.85},i:{cam:2.3,hali:2,sabun:2.8,inci:2.1,bakir:1.9,baharat:1.9,kumas:2.1}}};
 const EK2={halep:'e',bagdat:'a',tebriz:'e',isfahan:'a',semerkant:'a',kasgar:'a'},EKD={halep:'te',bagdat:'ta',tebriz:'de',isfahan:'da',semerkant:'ta',kasgar:'da'},yon=s=>SEH[s].ad+'’'+EK2[s];
 const HAYV={deve:{ad:'Deve',f:120,k:8,h:0},katir:{ad:'Katır',f:70,k:4,h:.06},at:{ad:'At',f:105,k:2,h:.16}};
 const ASKT={yaya:{ad:'Yaya',f:35,u:2,can:60,g:11,m:0},okcu:{ad:'Okçu',f:55,u:3,can:45,g:12,m:0,ok:1},atli:{ad:'Süvari',f:110,u:5,can:85,g:17,m:1}};
@@ -55,12 +55,12 @@ function gunGec(dinlen){G.gun++;for(const s in SEH)for(const m in MAL){const k=s
  for(const a of G.as)a.can=Math.min(amax(a),a.can+(dinlen?40:6)-(G.erzak<=0?8:0));G.as=G.as.filter(a=>a.can>0);G.p.can=Math.min(pmax(),G.p.can+(dinlen?60:7));
  for(const q of G.gorev)if(!q.bit&&G.gun>q.son){q.bit=2;san('soz',-6);pop('Görev süresi doldu, sözün zedelendi','#ff9aa8')}G.gorev=G.gorev.filter(q=>!q.bit);grupDoldur();ulkeGun();dkGun();frGun();if(mod!=='harita')for(let i=0;i<4;i++)kbAdim(GUNS/4);if(G.erzak<=0)pop('Erzak bitti! Hayvanlar aç','#ff9aa8');kaydet()}
 /* dolaşan gruplar */
-function grupEkle(t){t??=sec(['eskiya','eskiya','eskiya','eskiya','tuccar','tuccar','devriye','yolcu']);let x,z,n=0;do{x=Math.round(kl((G?.x??-84)+rr(-95,95),-198,198));z=Math.round(kl((G?.z??-14)+rr(-36,36),-117,117));n++}while(n<60&&(!gecer(x,z)||Math.hypot(x-(G?.x??-84),z-(G?.z??-14))<24||Object.values(SEH).some(s=>Math.hypot(s.x-x,s.z-z)<8)));
+function grupEkle(t){t??=sec(['eskiya','eskiya','eskiya','eskiya','tuccar','tuccar','devriye','yolcu']);let x,z,n=0;do{x=Math.round(kl((G?.x??SEH.halep.x)+rr(-95,95),-198,198));z=Math.round(kl((G?.z??SEH.halep.z)+rr(-36,36),-117,117));n++}while(n<60&&(!gecer(x,z)||Math.hypot(x-(G?.x??SEH.halep.x),z-(G?.z??SEH.halep.z))<24||Object.values(SEH).some(s=>Math.hypot(s.x-x,s.z-z)<8)));
  const b=Math.min(1,G.p?G.gun/45:0),nn=t==='eskiya'?ri(2,3+Math.round(b*9)):t==='devriye'?ri(6,12):t==='tuccar'?ri(3,7):1;G.grup.push({id:Math.random(),c:ri(0,CETE.length-1),t,x,z,n:nn,hx:x,hz:z,r:0})}
 const GRP={eskiya:{ad:'Eşkıya',c:'#ff8a96'},tuccar:{ad:'Tüccar kervanı',c:'#ffe29a'},devriye:{ad:'Devriye',c:'#9fe0ff'},yolcu:{ad:'Garip yolcu',c:'#d8b8ff'},ordu:{ad:'Ordu',c:'#ffffff'},goc:{ad:'Göç',c:'#e0d0b0'},tacir:{ad:'Tüccar',c:'#fff'},usta:{ad:'Kırk çan',c:'#ffd35a'}};
 /* ---------- yol bulma ---------- */
 const HU=2,HW=208,HH=126,HX=208,HZ=126,IX=(x,z)=>[Math.round((x+HX)/HU),Math.round((z+HZ)/HU)];let IZG=null;
-const gecer=(x,z)=>{if(abs(x)>DYX||abs(z)>DYZ)return false;const y=hr(x,z);return y>-.15&&y<3.1};
+const gecer=(x,z)=>{if(abs(x)>DYX||abs(z)>DYZ)return false;if(HY.kopUs(x,z))return true;const y=hr(x,z);return y>-.15&&y<3.1};
 function izgara(){IZG=new Float32Array(HW*HH);for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const x=i*HU-HX,z=j*HU-HZ,y=hr(x,z);IZG[j*HW+i]=gecer(x,z)?1+Math.max(0,y-1)*1.6:0}}
 function yolBul(x0,z0,x1,z1,bd){if(!IZG)izgara();let[a,b]=IX(x0,z0),[c,d]=IX(x1,z1);const yak=(i,j)=>{for(let r=0;r<9;r++)for(let q=-r;q<=r;q++)for(let w=-r;w<=r;w++){const I2=i+q,J=j+w;if(I2>=0&&J>=0&&I2<HW&&J<HH&&IZG[J*HW+I2])return J*HW+I2}return-1};
  const s=yak(a,b),e=yak(c,d);if(s<0||e<0)return null;c=e%HW;d=e/HW|0;const g=new Float32Array(HW*HH).fill(1e9),on=new Int32Array(HW*HH).fill(-1),kap=new Uint8Array(HW*HH),y=[[0,s]];g[s]=0;
