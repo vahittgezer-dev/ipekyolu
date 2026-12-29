@@ -94,7 +94,7 @@ async function giris(tek){if(!tek){while(typeof srAc!=='function')await bekle(15
   plan(t=>[[X()+1.3+sin(t*.25)*.4,1.8,7.4],[X()+1.2,1.05,0]],{yz:.62,net:7,bul:.5});alt('Oturdu. Keyfi gelene kadar kalkmaz.');if(ok2()){$('gdg').hidden=false;$('gdg').textContent='İpi çek';await new Promise(r=>{GR.ipR=r;GR.bk.push([1e9,r])});$('gdg').hidden=true;alt('');GR.kalH=1;await gBek(1.8)}
   if(ok2()){GR.kx=2;plan(t=>[[U()+.9,2.55,V()+3-t*.03],[U(),2.7,V()]],{yz:.44,net:3.2,bul:1.4});GR.elH=0;GR.bakH=-1;await gBek(1.2);await soz('Kervanbaşı','“Yine mi sen?”',.5);await soz('Kervanbaşı','“Yedi yıldır yine mi sen?”',.6)}GR.bakH=0}
  /* 3. gece */
- if(ok2()){kara(1);await gBek(1.1);colde('kamp',22.6);cue('gece');mzRuz(.04);plan(t=>[[lp(1.6,.4,yum(t/9)),lp(3.4,1.9,yum(t/9)),lp(12.5,7.6,yum(t/9))],[0,lp(2.4,1.15,yum(t/9)),-.4]],{yz:.62,fd:.003});kara(0);await gBek(3.4);await soz('Kervanbaşı','“Yarın Taşkarın’dayız. Ben toptancılarla oturacağım.”',.3);
+ if(ok2()){kara(1);await gBek(1.1);colde('kamp',22.6);cue('gece');mzRuz(.04);plan(t=>[[lp(1.6,.4,yum(t/9)),lp(3.4,1.9,yum(t/9)),lp(12.5,7.6,yum(t/9))],[0,lp(2.4,1.15,yum(t/9)),-.4]],{yz:.62,fd:.003});kara(0);await gBek(3.4);await soz('Kervanbaşı','“Yarın Halep’teyız. Ben toptancılarla oturacağım.”',.3);
   if(ok2())plan(t=>[[.75-t*.03,1.38,1.75],[-1.9,1.36,.1]],{yz:.42,net:3.1,bul:1.3});await soz('Kervanbaşı','“Kilimin başında sen duracaksın.”',.6);
   if(ok2())plan(t=>[[-.7+t*.03,1.3,1.75],[1.9,1.3,.1]],{yz:.42,net:3.1,bul:1.3});await soz('Sen','“Ben mi? Ben ömrümde bir şey satmadım.”',.4);
   if(ok2())plan(t=>[[.1-t*.04,1.42,1.1],[-1.9,1.42,.1]],{yz:.4,net:2.25,bul:1.4});await soz('Kervanbaşı','“Yedi yıldır develere bakıyorsun. Biraz da insanlara bak.”',1.2);
@@ -102,7 +102,7 @@ async function giris(tek){if(!tek){while(typeof srAc!=='function')await bekle(15
    plan(t=>[[3.05-t*.04,1.75,-1.5],[3.78,1.8,-2.85]],{yz:.42,net:1.6,bul:1.5});await gBek(1.4);await soz('','Lokum gördü. Kimseye söylemedi.',1.4)}}
  /* 4. Taşkarın */
  if(ok2()){kara(1);await gBek(.9);S=null;GR.ph='sehir';sehirAc('halep');mod='sehir';G.saat=10;YER=[];etkKur();P.x=20;P.z=0;GR.kpi=GR.t;hud();cue('carsi');mzRuz(0);plan(t=>[[2.55,.95,21.5-t*.1],[.1,2.6+t*.06,38]],{yz:.62,gs:18});kara(0,'');await gBek(4.6);
-  if(ok2())plan(t=>{const u=yum(t/8);return[[lp(-1.5,-3,u),lp(4.7,10.5,u),lp(29,33,u)],[lp(-.5,0,u),lp(3.2,4.4,u),lp(12,-8,u)]]},{yz:.7,gs:32,fd:.004});await gBek(1.4);await soz('','Taşkarın. Kapıları kırk çana ezbere açılır.',2.4);GR.kpi=0}
+  if(ok2())plan(t=>{const u=yum(t/8);return[[lp(-1.5,-3,u),lp(4.7,10.5,u),lp(29,33,u)],[lp(-.5,0,u),lp(3.2,4.4,u),lp(12,-8,u)]]},{yz:.7,gs:32,fd:.004});await gBek(1.4);await soz('','Halep. Kapıları kırk çana ezbere açılır.',2.4);GR.kpi=0}
  if(ok2()){GR.c=null;await kilimSer(KYER[1],1);if(ok2())KL.mal=['eski','kumas','cam','cay','kumas','cay','cam','kumas'];alt('');let r,o={oz:1,n:1,ozMx:3.2,...MST[0],m:'kumas',ad:'Kumaş',M:40,sb:3,ip:'Kuşağı altın sırma. Fiyat sormadan eline alıyor. Böyle adam pahalıya da alır.',soz:'“Bu kumaş bana bakıyor. Ne kadar?”'};do{const e=KL.n;await klSat(o);r=KL?.n>e||!ok2();if(!r){o={...o,soz:'Biraz gezip geri geldi. “Kumaş arkamdan seslendi. Bir daha söyle.”',v0:36};await bekle(300)}}while(!r);
   /* satışlar akıyor */
   const M=[[1,'“Bunu bana mı sakladın?”',12.5,4],[3,'“Pahalı. İki tane ver.”',15,2],[2,'“Sen eskiden neredeydin?”',17,1]],K=[()=>[[1.9,1.5,-.6],[-.1,1.4,2.7]],()=>[[-2.6,1.2,1],[.4,1.35,2.4]],()=>[[.2,3.6,-2.6],[0,.6,1.6]]],W=q=>{const[x,z]=klY(KL.o,q[0],q[2]);return[x,q[1],z]};

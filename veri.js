@@ -4,13 +4,13 @@ const MAL={kumas:{ad:'Kumaş',f:14,c:0x2f6db5,e:'K'},ipek:{ad:'İpek',f:62,c:0xc
  baharat:{ad:'Baharat',f:26,c:0xd9742b,e:'B'},cay:{ad:'Çay',f:19,c:0x55702f,e:'B'},meyve:{ad:'Kuruyemiş',f:9,c:0x8a5a2c,e:'B'},
  cam:{ad:'Cam',f:31,c:0x57c1c9,e:'Z'},bakir:{ad:'Bakır',f:21,c:0xb8693a,e:'Z'},kagit:{ad:'Kâğıt',f:28,c:0xe9dfc0,e:'Z'},
  sabun:{ad:'Sabun',f:8,c:0x7d9a4a,e:'M'},lazurit:{ad:'Lazurit',f:95,c:0x2438a8,e:'M'},inci:{ad:'İnci',f:80,c:0xf3eee6,e:'M'}};
-const SEH={halep:{ad:'Taşkarın',x:-84,z:-14,u:{kumas:.62,sabun:.6,cam:.65},i:{ipek:1.9,kagit:1.8,baharat:1.4,lazurit:1.6,cay:1.8,hali:1.4}},
- bagdat:{ad:'Kumrulu',x:-60,z:24,u:{baharat:.6,inci:.65,kagit:.8},i:{hali:1.5,ipek:1.7,bakir:1.5,cam:1.45,kumas:1.5,cay:1.6,sabun:1.4}},
- tebriz:{ad:'Gökkapı',x:-32,z:-25,u:{hali:.62,meyve:.6,bakir:.68},i:{baharat:1.55,kumas:1.6,inci:1.5,ipek:1.5,sabun:1.9,cam:1.4}},
- isfahan:{ad:'Yankısaray',x:3,z:27,u:{bakir:.7,hali:.72,meyve:.75},i:{inci:1.6,kagit:1.6,lazurit:1.4,cay:1.5,sabun:2.1,kumas:1.7,baharat:1.35}},
- semerkant:{ad:'Üçeşik',x:37,z:-21,u:{kagit:.58,lazurit:.62,meyve:.7},i:{kumas:2,cam:1.9,inci:1.85,baharat:1.75,hali:1.6,sabun:2.4}},
- kasgar:{ad:'Sarıçan',x:82,z:9,u:{ipek:.55,cay:.55,lazurit:.85},i:{cam:2.3,hali:2,sabun:2.8,inci:2.1,bakir:1.9,baharat:1.9,kumas:2.1}}};
-const EK2={halep:'a',bagdat:'ya',tebriz:'ya',isfahan:'a',semerkant:'e',kasgar:'a'},EKD={halep:'da',bagdat:'da',tebriz:'da',isfahan:'da',semerkant:'te',kasgar:'da'},yon=s=>SEH[s].ad+'’'+EK2[s];
+const SEH={halep:{ad:'Halep',x:-84,z:-14,u:{kumas:.62,sabun:.6,cam:.65},i:{ipek:1.9,kagit:1.8,baharat:1.4,lazurit:1.6,cay:1.8,hali:1.4}},
+ bagdat:{ad:'Bağdat',x:-60,z:24,u:{baharat:.6,inci:.65,kagit:.8},i:{hali:1.5,ipek:1.7,bakir:1.5,cam:1.45,kumas:1.5,cay:1.6,sabun:1.4}},
+ tebriz:{ad:'Tebriz',x:-32,z:-25,u:{hali:.62,meyve:.6,bakir:.68},i:{baharat:1.55,kumas:1.6,inci:1.5,ipek:1.5,sabun:1.9,cam:1.4}},
+ isfahan:{ad:'İsfahan',x:3,z:27,u:{bakir:.7,hali:.72,meyve:.75},i:{inci:1.6,kagit:1.6,lazurit:1.4,cay:1.5,sabun:2.1,kumas:1.7,baharat:1.35}},
+ semerkant:{ad:'Semerkant',x:37,z:-21,u:{kagit:.58,lazurit:.62,meyve:.7},i:{kumas:2,cam:1.9,inci:1.85,baharat:1.75,hali:1.6,sabun:2.4}},
+ kasgar:{ad:'Kaşgar',x:82,z:9,u:{ipek:.55,cay:.55,lazurit:.85},i:{cam:2.3,hali:2,sabun:2.8,inci:2.1,bakir:1.9,baharat:1.9,kumas:2.1}}};
+const EK2={halep:'e',bagdat:'a',tebriz:'e',isfahan:'a',semerkant:'a',kasgar:'a'},EKD={halep:'te',bagdat:'ta',tebriz:'de',isfahan:'da',semerkant:'ta',kasgar:'da'},yon=s=>SEH[s].ad+'’'+EK2[s];
 const HAYV={deve:{ad:'Deve',f:120,k:8,h:0},katir:{ad:'Katır',f:70,k:4,h:.06},at:{ad:'At',f:105,k:2,h:.16}};
 const ASKT={yaya:{ad:'Yaya',f:35,u:2,can:60,g:11,m:0},okcu:{ad:'Okçu',f:55,u:3,can:45,g:12,m:0,ok:1},atli:{ad:'Süvari',f:110,u:5,can:85,g:17,m:1}};
 const ISIM=['Rüstem','Kasım','Behram','Tahir','Yakup','Selim','Davut','Harun','Cafer','İdris','Mahir','Sinan','Zeyd','Ömer','Bekir','Timur','Arslan','Turgut','Alp','Kutlu','Şahin','Ferhat','Nadir','Murat'],
@@ -40,7 +40,7 @@ function yeniOyun(){G={...BI(),altin:240,gun:1,saat:9,erzak:16,p:{xp:0,sv:1,puan
  for(const s in SEH){G.stk[s]={};for(const m in MAL){G.dal[s+m]=.88+Math.random()*.24;G.stk[s][m]=stokMax(s,m)}}grupDoldur();while(G.iz.length<7)izEkle()}
 /* 36 mal var: her birinden az bulunur ki büyük kervan tek şehirde dolup taşmasın */
 const stokMax=(s,m)=>MAL[m].e==='H'?MAL[m].f>30&&m!=='sucel'?ri(1,2):ri(3,7):SEH[s].u[m]?ESKM.includes(m)?ri(9,13):ri(3,6):SEH[s].i[m]?ri(0,1):ri(0,2);
-const carpan=(s,m)=>SEH[s].u[m]||SEH[s].i[m]||1.05,fair=(s,m)=>{const b=MAL[m].z?MAL[m].h:m;return MAL[m].f*(MAL[m].z?lp(1,carpan(s,b),.7):carpan(s,b))*(G.dal[s+b]||1)*gunF(s,b)*imzC(s,m)*pazF(s,b)*frFiy(s,b)*(MAL[m].kl?kpIst(s,m):1)};
+const carpan=(s,m)=>SEH[s].u[m]||SEH[s].i[m]||1.05,fair=(s,m)=>{const b=MAL[m].z?MAL[m].h:m;return MAL[m].f*(MAL[m].z?lp(1,carpan(s,b),.7):carpan(s,b))*(G.dal[s+b]||1)*gunF(s,b)*imzC(s,m)*pazF(s,b)*frFiy(s,b)*(typeof uzF==='function'?uzF(s,b):1)*(MAL[m].kl?kpIst(s,m):1)};
 const malEkle=(m,n,f,q=1)=>{const x=G.mal[m]??={n:0,f:0,q:1};x.dg=((x.dg??G.gun)*x.n+G.gun*n)/(x.n+n);x.f=(x.f*x.n+f*n)/(x.n+n);x.q=((x.q||1)*x.n+q*n)/(x.n+n);x.n+=n};
 const yukN=()=>Math.ceil(Object.entries(G.mal).reduce((a,[m,x])=>a+x.n*yer9(m),0)),yukM=()=>Math.max(0,G.hay.reduce((a,x)=>a+HAYV[x.t].k+(x.ek||0),0)+Math.round(4*kes('dokumaheybe'))-(G.cuv?.n||0)-(G.ts?(G.ts.tas||0)+(G.ts.odun||0)+(G.ts.erz||0):0)),asMax=()=>4+G.p.lid*2,ulufe=()=>Math.round((G.as.reduce((a,x)=>a+ASKT[x.t].u,0)+ydMaas())*(G.p.lid>=3?.75:1)),/* yem: yolda bir günlük yemek, gün uzadıkça artar. yemD: dururken */ yemD=()=>(.5+(G.as.length+ydYan().length)*.22+G.hay.length*.12)*(G.p.yol>=3?.8:1)*(1-.15*kes('camsurahi')),yem=()=>yemD()*GUNS/13.5;
 let hizH=()=>{const at=G.hay.reduce((a,x)=>a+(HAYV[x.t].hz||0),0),yor=G.hay.reduce((a,x)=>a+x.yor,0)/(G.hay.length||1);return 1.65*(1+G.p.yol*.05+kl(at,-.2,.34))*(yukN()>yukM()?.55:1)*(1-yor/100*.3)*(G.erzak<=0?.75:1)*(1-Math.min(.2,G.as.length*.008))*(G.bf?.hiz>=G.gun?1.14:1)};

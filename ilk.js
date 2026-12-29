@@ -19,8 +19,8 @@ const anlasIlk=()=>{san('soz',.5);jest('el');ses('altin');pop('El sıkıştını
 function ilkYol(){const t=G.fr?.tv;if(G.ist.sefer===0&&G.fr?.ge&&t&&yukN()&&G.gor.length<2)hedefSec({s:t,ad:SEH[t].ad,x:SEH[t].x,z:SEH[t].z+3.4})}
 /* ---------- ilk yol: ortasında tek, komik ve zararsız bir olay ---------- */
 const ILKO={id:'ilkip',ad:'Yol ücreti',g:'ip',m:'Bir çocuk iki direk arasına ip germiş. “Geçiş iki altın,” dedi. “Devenin parası ayrı.” Sen hesap yaparken Lokum ipi yedi.',
- se:[['İki altını ver','',{al:2,er:4},'Çocuk parayı alıp koştu, bir torba ekmekle döndü. “Annem ip parasını geri yolladı. Lokum’a da selam söyledi.” Sonra sesini alçalttı: “Gökkapı’da kilimini kapının önüne ser. Dedem orada otururdu, bir daha kalkmadı.”',1],
-  ['“İp yok ki” de','',{nam:1},'Çocuk ipe baktı. İp Lokum’un ağzından sarkıyordu. “O zaman deven benim memurum,” dedi, Lokum’un kulağına bir tüy taktı. “Gökkapı’da kilimini kapının önüne ser. Memurlar orada oturur.”',1]]};
+ se:[['İki altını ver','',{al:2,er:4},'Çocuk parayı alıp koştu, bir torba ekmekle döndü. “Annem ip parasını geri yolladı. Lokum’a da selam söyledi.” Sonra sesini alçalttı: “Tebriz’de kilimini kapının önüne ser. Dedem orada otururdu, bir daha kalkmadı.”',1],
+  ['“İp yok ki” de','',{nam:1},'Çocuk ipe baktı. İp Lokum’un ağzından sarkıyordu. “O zaman deven benim memurum,” dedi, Lokum’un kulağına bir tüy taktı. “Tebriz’de kilimini kapının önüne ser. Memurlar orada oturur.”',1]]};
 /* ilk varış sabah olsun, kilim sermeye gün kalsın */
 function ilkSabah(){if(!G.fr?.ge||G.ist.sefer!==1||G.saat>=6.5&&G.saat<12)return 0;if(G.saat>=12)gunGec(true);G.saat=8.5;return 1}
 function ilkVar(){if(G.fr?.ge&&G.ist.sefer===1&&!G.ist.klm&&yukN()&&!geceMi())ilkOk('ky_kapi')}
@@ -35,5 +35,5 @@ async function ilkTerzi(){let soz='“Dur, söyleme. Bugün para kazandın, yüz
   if(d){soz=sec(ZEL);PRV={};icPh('dur');continue}
   kazan(-f);if(!G.gy.has.includes('kaftan'+i))G.gy.has.push('kaftan'+i);G.gy.kaftan=i;PRV={};icPh('dur');ses('zafer');G.fr.tz=2;kaydet();
   await kart('Terzi Zeliha','“Oldu. Şimdi boş dönme. Burada ucuz, orada pahalı ne var, onu bul.”',[['Aklımda']]);return 2}}
-/* eve dönüş yükü: Gökkapı'da halı ucuz, Taşkarın'da pahalı */
+/* eve dönüş yükü: Tebriz'de halı ucuz, Halep'te pahalı */
 function ilkDonus(){if(G.rh!=null||G.fr?.tz!==2||G.sehir!==ILKH||!(G.stk[ILKH].hali>0))return;gordum('halep','hali','s',fair2('halep','hali'));ilkOk('K');hud()}

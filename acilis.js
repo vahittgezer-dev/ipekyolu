@@ -11,7 +11,7 @@ const acFilm=a=>{filmAc(a);$('oyun').classList.toggle('acf',!!a)};
 function acSine(){return new Promise(r=>{kilit++;KAM.zip=1;acFilm(1);const o=document.createElement('div');o.id='acb';o.innerHTML='<button id="acgec" hidden>Geç</button>';$('oyun').append(o);
  ACS={t:0,k:-1,g:0,bit:()=>{if(!ACS)return;ACS=null;o.remove();if(MNU)mnBit(0);[P.x,P.z]=ACE;P.w=0;acBak();P.el=.2;$('ad3').hidden=true;$('altyazi').hidden=true;acFilm(0);kilit--;hud();r()},
  bas:()=>{if(ACS?.k!==-1)return;ACS.k=0;ACS.t=0;KAM.zip=1;o.querySelector('#acgec').hidden=false;mzAc();cue('panayir');ses('davul')}};
- o.querySelector('#acgec').onclick=()=>ACS?.bit();const sc=c=>{MNY=null;if(ACS)if(c==='bil'){mzAc();acGec()}else ACS.bas()};if(MNY)sc(MNY);else anaMenu(0).then(sc)})}
+ o.querySelector('#acgec').onclick=()=>ACS?.bit();const sc=c=>{MNY=null;if(!ACS)return;mzAc();const w=()=>window.KYH?acGec():setTimeout(w,50);w()};if(MNY)sc(MNY);else anaMenu(0).then(sc)})}
 function acAdim(dt){const s=ACS,sm=performance.now();/* ağır telefonda film uzamasın: gerçek saatle yürür */if(!elle&&s.k>=0)dt=Math.min(.25,(sm-(s.sm||sm))/1e3);s.sm=sm;s.t+=dt;P.w=0;P.x=ACB[0];P.z=ACB[1];P.ry=Math.atan2(ACE[0]-ACB[0],ACE[1]-ACB[1]);if(s.k<0)return;
  if(s.k<3&&s.t>ACT[s.k]){s.k++;s.t=0;if(s.k===3){const e=$('altyazi');e.innerHTML='“Deneyelim bakalım şansımızı.”';e.hidden=false;ssKon('Deneyelim bakalım şansımızı.')}}
  if(s.k===3){const u=kl(s.t/(ACT[3]-.25)),L=Math.hypot(ACE[0]-ACB[0],ACE[1]-ACB[1]);P.x=lp(ACB[0],ACE[0],u);P.z=lp(ACB[1],ACE[1],u);P.w=u<1?.38:0;P.f=u*L*6.2;if(s.t>ACT[3])s.bit()}}
