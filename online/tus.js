@@ -7,24 +7,29 @@ const pcY=t=>{if(PC&&typeof t==='string')for(const[a,b]of PCL)if(t.includes(a))t
 /* şu an basılabilecek düğmeler: [tuş, düğme] */
 const grn=e=>e&&!e.hidden&&e.offsetParent!==null;
 const ESCY=/^(ayrıl|vazgeç|kapat|geri|sonra|geç$|çık|hayır|kalsın|uzaklaş|bitti|dön|yok|başka|istemem|boş ver|eyvallah|hoşça|sağ ol|gerek yok|devam et$|çarşıya karış)/i;
+/* bulunduğun yerden çıkaran düğmeler (köye dön, yola dön, dışarı çık, geri çekil): E'ye hiç gelmez, kendi tuşu G'dir. Yoksa konuşacağın kişiden bir adım uzaklaşınca E seni köye yolluyordu (3101O) */
+const tusCk=b=>/^(kydon|hicik|yoladon|cekil|kvkp)$/.test(b.dataset.a)||b.dataset.a==='eylem'&&/^(kapi|hicik)$/.test(yakin?.id||'');
+/* az önce yanında olduğun kişi: E'ye bir adım geç basılsa da onunla konuşulur */
+let TUSN=null;{const _h=hud;let o=null;hud=function(...a){if(yakin!==o){if(o&&!yakin)TUSN={y:o,t:performance.now()};else TUSN=null;o=yakin}return _h(...a)}}
+function tusGec(){const q=TUSN;if(!q||yakin||kilit||!P||(mod!=='sehir'&&mod!=='yer')||!YER.includes(q.y)||/^(kapi|hicik)$/.test(q.y.id||'')||performance.now()-q.t>900||Math.hypot(q.y.nx-P.x,q.y.nz-P.z)>(q.y.r||4)+2)return 0;TUSN=null;yakin=q.y;EY.eylem();return 1}
 function tusL(){const L=[],kp=$('panel');if(!kp.hidden){[...kp.querySelectorAll('[role=tab]')].forEach((b,i)=>i<9&&L.push([''+(i+1),b]));const nr=kp.querySelector('button.nar');if(nr)L.push(['E',nr]);L.push(['Esc',kp.querySelector('.kapat')]);return L}
  /* meydan: güçler 1-4, hücum Boşluk, ok çeşidi Q, etkinlik haritası M */
  if(mod==='meydan'&&!kilit&&!GR&&!grn($('kart'))&&S?.tk&&!S.kur&&$('mcx')){const m=$('mey');[...m.querySelectorAll('.mgu button')].forEach((b,i)=>grn(b)&&i<9&&L.push([''+(i+1),b]));
   for(const[k,b]of[['Boşluk',$('mhc')],['Q',m.querySelector('.mse [data-a=mok]')],['M',$('ehm')],['Esc',$('ehb')?.querySelector('button')||$('mcx')]])if(grn(b))L.push([k,b]);if(L.length)return L}
  let l=[];const kv=grn($('kart'));if(kv)l=[...$('kart').querySelectorAll('button:not(.hy):not(.hkp)')];else if(GR){for(const k of['gdg'])if(grn($(k)))l.push($(k));if(grn($('secim')))l.push(...$('secim').querySelectorAll('button'));if(grn($('gec')))L.push(['Esc',$('gec')])}else l=[...($('hgt')?.querySelectorAll('button[data-a=git],button[data-a=hdk]')||[]),...$('sag').querySelectorAll('button'),...$('yan').querySelectorAll('[data-a=hiz]')];
- l=l.filter(grn);const bs=l.filter(b=>/^(tut|bas)$/.test(b.dataset.a));for(const b of bs)L.push(['Boşluk',b]);l=l.filter(b=>!bs.includes(b));
+ l=l.filter(grn);const bs=l.filter(b=>/^(tut|bas)$/.test(b.dataset.a));for(const b of bs)L.push(['Boşluk',b]);l=l.filter(b=>!bs.includes(b));if(!kv&&!GR){const ck=l.filter(b=>!b.disabled&&tusCk(b));if(ck[0])L.push(['G',ck[0]]);l=l.filter(b=>!ck.includes(b))}
  const ac=l.filter(b=>!b.disabled&&b.dataset.a!=='hiz'),e=ac.find(b=>b.classList.contains('nar'))||(ac.length===1&&!bs.length?ac[0]:null);if(e)L.push(['E',e]);const q=ac.slice().reverse().find(b=>b!==e&&(b.dataset.a==='pz:cik'||b.dataset.a==='hdk'||ESCY.test(b.textContent.trim().toLocaleLowerCase('tr'))))||kv&&$('kart').querySelector('.hkp');if(q)L.push(['Esc',q]);
  let n=0;for(const b of l)if(b!==e&&b!==q&&++n<10&&!b.disabled)L.push([''+n,b]);
  if(!kv&&!GR&&!kilit){if(mod==='sehir'&&grn($('pus')))L.push(['M',$('pus')]);if(!$('dug').hidden)for(const[k,i]of[['Q','dcan'],['C','dkis'],['F','zaman']])if($(i))L.push([k,$(i)])}return L}
 function tusYaz(){if(!PC)return;const y=new Map(tusL().map(([k,b])=>[b,k]));for(const b of document.querySelectorAll('#oyun [data-t],#kart [data-t],#panel [data-t],#gdg,#secim [data-t],#gec'))if(!y.has(b)&&b.dataset.t)delete b.dataset.t;for(const[b,k]of y)if(b&&b.dataset.t!==k)b.dataset.t=k;
- const t=$('tusk'),g=G?.ist&&G.ist.sefer<2&&!kilit&&!GR&&!KG&&$('panel').hidden&&(mod==='sehir'||mod==='yer'||mod==='harita');t.hidden=!g;if(g){const m=mod==='harita'?'<b>WASD</b> haritayı kaydır<br><b>Tekerlek</b> yakınlaş<br><b>Boşluk</b> kervana dön':'<b>WASD</b> yürü<br><b>Fareyle sürükle</b> etrafa bak<br><b>E</b> etkileşim';if(t.dataset.m!==mod){t.dataset.m=mod;t.innerHTML=m}}}
+ const t=$('tusk'),g=G?.ist&&G.ist.sefer<2&&!kilit&&!GR&&!KG&&$('panel').hidden&&(mod==='sehir'||mod==='yer'||mod==='harita');t.hidden=!g;if(g){const m=mod==='harita'?'<b>WASD</b> haritayı kaydır<br><b>Tekerlek</b> yakınlaş<br><b>Boşluk</b> kervana dön':'<b>WASD</b> yürü<br><b>Fareyle sürükle</b> etrafa bak<br><b>E</b> etkileşim<br><b>G</b> çık, geri dön';if(t.dataset.m!==mod){t.dataset.m=mod;t.innerHTML=m}}}
 {const t=document.createElement('div');t.id='tusk';t.hidden=true;$('oyun').insertBefore(t,$('pop'));let w=0;new MutationObserver(m=>{if(!PC||w||m.every(q=>q.target.nodeType===3||q.target.parentNode?.classList?.contains('soz')||q.target.id==='balk'||q.target.id==='pusy'))return;w=1;requestAnimationFrame(()=>{w=0;tusYaz()})}).observe($('oyun').parentNode,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','disabled']})}
 /* kart yeni açıldıysa E'ye yanlışlıkla iki kere basılmış olabilir */
 {const k=kart;kart=(...a)=>{PCT=performance.now();return k(...a)}}
 /* fare gibi basar: dokunma sanılırsa düğme iki kere çalışır */
 const tusBas=b=>{if(!b||b.disabled)return;if(b.dataset.a==='tut'){TUT=1;TUTP=-1;return}b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:990,pointerType:'mouse',isPrimary:true}));b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:990,pointerType:'mouse',isPrimary:true}));b.click()};
 const TKC={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const yazi=e.target.matches?.('input:not([type=range]),textarea'),c=e.code,k=c==='Space'?'Boşluk':c==='Escape'?'Esc':c==='KeyE'||c==='Enter'||c==='NumpadEnter'?'E':c==='KeyQ'?'Q':c==='KeyC'?'C':c==='KeyF'?'F':c==='KeyM'?'M':/^(Digit|Numpad)[1-9]$/.test(c)?c.slice(-1):'',y=TKC[c];if(!k&&!y)return;
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const yazi=e.target.matches?.('input:not([type=range]),textarea'),c=e.code,k=c==='Space'?'Boşluk':c==='Escape'?'Esc':c==='KeyE'||c==='Enter'||c==='NumpadEnter'?'E':c==='KeyQ'?'Q':c==='KeyC'?'C':c==='KeyF'?'F':c==='KeyM'?'M':c==='KeyG'?'G':/^(Digit|Numpad)[1-9]$/.test(c)?c.slice(-1):'',y=TKC[c];if(!k&&!y)return;
  if(yazi){if(c==='Enter'&&!e.repeat){const q=tusL().find(q=>q[0]==='E');if(q){e.preventDefault();tusBas(q[1])}}return}
  pcKur(1);if(document.activeElement?.matches?.('button:focus-visible')&&(c==='Enter'||c==='Space')&&!/^(tut|bas)$/.test(document.activeElement.dataset.a))return;
  if(!(y&&e.target.matches?.('input')))e.preventDefault();
@@ -36,7 +41,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const ya
  if(OY?.sec&&OY.ph==='sec'&&/[123]/.test(k)){const s=[0,1,2].map(i=>[izdus((i-1)*.46,.86,1.32)[0],i]).sort((a,b)=>a[0]-b[0]);OY.sec(s[k-1][1]);return}
  if(k==='Esc'&&!$('panel').hidden)return EY.panel();if(!$('panel').hidden&&/^[QCF]$/.test(k))return EY.dug({Q:'canta',C:'kisi',F:'defter'}[k]);
  if(k==='E'&&!$('kart').hidden&&performance.now()-PCT<350)return;
- const L=tusL(),q=L.find(q=>q[0]===k)||(k==='Boşluk'&&GR&&L.find(q=>q[0]==='E'));if(q)tusBas(q[1]);else if(k==='Boşluk'&&mod==='harita'&&!kilit)EY.ortala()});
+ const L=tusL(),q=L.find(q=>q[0]===k)||(k==='Boşluk'&&GR&&L.find(q=>q[0]==='E'));if(q)tusBas(q[1]);else if(k==='E'&&$('panel').hidden&&!grn($('kart'))&&!GR&&tusGec());else if(k==='Boşluk'&&mod==='harita'&&!kilit)EY.ortala()});
 addEventListener('keyup',e=>{const y=TKC[e.code];if(y)TUS[y]=0;if(e.code==='Space'&&!e.target.matches?.('input'))TUT=0});
 document.addEventListener('pointerdown',e=>{if(e.pointerId!==990)pcKur(e.pointerType==='mouse')},true);
 document.addEventListener('click',e=>{if(PC&&e.detail>0)e.target.closest?.('button')?.blur()});
