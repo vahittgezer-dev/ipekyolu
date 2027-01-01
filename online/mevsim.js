@@ -28,7 +28,6 @@ setInterval(()=>{try{mvTik()}catch(e){console.error(e)}},2500);
 const MVSK={tebriz:1,semerkant:1,kasgar:1,isfahan:.86,halep:.74,bagdat:0},mvOrt=(x,z)=>.5+.27*sin(x*.31+1.3*sin(z*.17))+.23*sin(z*.37+1.7*sin(x*.23)+2);
 /* noktanın sokak kenarına uzaklığı, eksi içeride */
 const mvSkD=(x,z)=>{let m=99;for(const[a,b,c,d,r]of PS?.yol||[]){const p=c-a,q=d-b,t=kl(((x-a)*p+(z-b)*q)/Math.max(.001,p*p+q*q));m=Math.min(m,Math.hypot(a+p*t-x,b+q*t-z)-r)}return m};
-const mvKarVar=(x,z)=>mvOrt(x,z)*(KAM.kry||0)+(1-ys(.6,-3.2,mvSkD(x,z)))*.55>.52;
 {const _h=hvAdim;hvAdim=function(){_h();const v=HV();if(mod==='sehir'&&G.sehir==='bagdat'&&(v.t==='kar'||v.t==='tipi'))v.t='ruzgar'}}
 {const _r=resim;resim=function(...a){KAM.kry=G&&!GR&&mod==='sehir'&&MVD===0&&!KAM.ici&&!KAM.sah&&!IC?MVSK[G.sehir]||0:G&&!GR&&!KAM.ici&&!KAM.sah&&!IC&&kynBu()?kyKry():G&&!GR&&!KAM.ici&&!KAM.sah&&!IC&&(MVD===0&&mod==='harita'||(mod==='meydan'||mod==='savas'||mod==='yer'&&BG[0]===2&&!YR?.ys)&&MYB?.kar)?1:0;return _r.apply(this,a)}}
 {const _z=yerZemin;yerZemin=function(){_z();const r=kynBu()&&MVR[mvI()];if(r){TR[0]=r[0];TR[1]=r[1];durK=''}}}
@@ -81,11 +80,21 @@ async function mvAgBak(){for(;;){const n=mvAN(),B=Math.floor((G.mal.balik?.n||0)
 {const _c=yerCiz;yerCiz=function(){_c();if(!kynBu()||YR.kus||BG[0]!==3)return;const Z=KAM.Z,n=mvAN(),x0=kyDx(MVZ),y=.1,ip=0xe6dcc0;
  for(let i=0;i<5;i++){const x=x0-2.6+i*1.35;ek('sil',nd(I,x,-1,MVZ,sin(Z*1.3+i)*.02),.13,2.1+(i&1)*.2,.13,0x6b4527,5);if(i<4){for(let k=0;k<3;k++)ek('sil',nd(I,x,.75-k*.32-(k?.02:0),MVZ,0,0,-1.5708),.035,1.35,.035,ip);for(let k=1;k<5;k++)ek('sil',nd(I,x+k*.27,-.1,MVZ,sin(Z*1.5+i+k)*.05),.028,.86,.028,ip);if(i<n)ek('kure',nd(I,x+.6,.12+sin(Z*5+i)*.05,MVZ+.1,0,1.57,sin(Z*7+i*2)*.3),.16,.24,.62,0x9fc0cc,15)}}
  /* kıyıda sırık: balıklar kurur */const ax=mvAX+1.2,az=MVZ+2.6,b=yk(ax,az);for(const q of[-1,1])ek('sil',nd(I,ax+q*1.3,b,az),.14,2,.14,0x6b4527,5);ek('sil',nd(I,ax-1.45,b+1.86,az,0,0,-1.5708),.08,2.9,.08,0x8a5a34,5);const v=Math.min(6,Math.ceil((G.kyn.dep.tuzbal?.n||0)+(G.kyn.dep.balik?.n||0)));for(let i=0;i<v;i++)ek('kure',nd(I,ax-1+i*.4,b+1.45,az,sin(Z*1.4+i)*.08),.16,.62,.1,i&1?0xc9b48e:0x9fb9c4,15);ek('kap',nd(I,ax+.2,b,az+.9),.8,.5,.8,0x9a6a3a,5)}}
+/* yerde kar var mı, 0..1. motor.js'te zemine karı çizen hesabın aynısı (KRY satırları): biri değişirse öbürü de değişmeli */
+const mvR=(x,y)=>{x*=.1031;y*=.1030;x-=Math.floor(x);y-=Math.floor(y);const d=x*(y+33.33)+y*(x+33.33);x+=d;y+=d;const t=(x+y)*x*7.13;return t-Math.floor(t)},
+mvVa=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);return lp(lp(mvR(i,j),mvR(i+1,j),f),lp(mvR(i,j+1),mvR(i+1,j+1),f),g)},
+/* N boy, n kanal sayısı, k kanal, (u,v) doku noktası */
+mvOku=(d,N,n,k,u,v)=>{u-=.5;v-=.5;const i=Math.floor(u),j=Math.floor(v),f=u-i,g=v-j,w=(a,b)=>d[(((b%N)+N)%N*N+((a%N)+N)%N)*n+k]/255;return lp(lp(w(i,j),w(i+1,j),f),lp(w(i,j+1),w(i+1,j+1),f),g)},
+mvFb=(x,y)=>anaH&&GURD?mvOku(GURD,256,2,0,x*8,y*8):mvVa(x,y)*.55+mvVa(x*2.1+7,y*2.1+7)*.28+mvVa(x*4.3+3,y*4.3+3)*.17;
+function mvKar(x,z){const K=KAM.kry||0;if(!K)return 0;const a=yk(x-.3,z)-yk(x+.3,z),b=yk(x,z-.3)-yk(x,z+.3),ny=.6/Math.hypot(a,.6,b);
+ if(mod==='sehir')return ys(.4,.56,mvOrt(x,z)*K+(1-ys(.6,-3.2,mvSkD(x,z)))*.55+(mvFb(x*.9,z*.9)-.5)*.3)*ys(.55,.85,ny);
+ let k=ys(.3,.52,mvFb(x*.22+3,z*.22+3)*.75+mvVa(x*1.7,z*1.7)*.25+ny*.18-.04);if(KYZD){const u=(x+190)/380*512,v=(z+190)/380*512;k*=1-.72*ys(.34,.6,mvOku(KYZD,512,4,0,u,v))-.45*ys(.2,.6,mvOku(KYZD,512,4,1,u,v))}
+ return k*ys(3.6,5.4,kyDe(x,z))*ys(.42,.78,ny)*K}
 /* ---------- karda iz: oyuncu, köylü, hayvan. Her iz 45 saniyede dolar ---------- */
 let MVIZ=[],MVIK='';const MVSN=new Map(),MVOM=45;
 function mvIz(k,x,z,ay,o){const s=MVSN.get(k);if(!s){MVSN.set(k,{x,z,a:0,n:0});return}const dx=x-s.x,dz=z-s.z,d=Math.hypot(dx,dz);if(d<ay)return;s.x=x;s.z=z;if(d>4){s.n=0;return}s.n^=1;const r=Math.atan2(dx,dz);
- if(mod==='sehir'){if(!mvKarVar(x,z)||Math.abs(yk(x+.4,z)-yk(x-.4,z))+Math.abs(yk(x,z+.4)-yk(x,z-.4))>.045)return}else if(kyDe(x,z)<4.6||Math.abs(z+6)<2.2&&kyDe(x,z)<8||(kynP().kd?.yol||[]).some(y=>y.n.some((q,i)=>{if(!i)return 0;const p=y.n[i-1],a=q[0]-p[0],b=q[1]-p[1],t=kl(((x-p[0])*a+(z-p[1])*b)/(a*a+b*b));return Math.hypot(p[0]+a*t-x,p[1]+b*t-z)<y.w*.5})))return;
- const q=s.n?1:-1,g=o.g,c=cos(r)*g*q,e=-sin(r)*g*q;for(const w of o.c?[-.28,.28]:[0])MVIZ.push([x+c+sin(r)*w,z+e+cos(r)*w,r+q*.12,o.b,KAM.Z]);if(MVIZ.length>260)MVIZ.splice(0,MVIZ.length-260);
+ const q=s.n?1:-1,g=o.g,c=cos(r)*g*q,e=-sin(r)*g*q,sx=sin(r)*(o.c?.5:.3),sz=cos(r)*(o.c?.5:.3);if(mod==='sehir'&&Math.abs(yk(x+.4,z)-yk(x-.4,z))+Math.abs(yk(x,z+.4)-yk(x,z-.4))>.045)return;/* izin burnu da topuğu da karda olacak */if([0,1,-1].some(w=>mvKar(x+c+sx*w,z+e+sz*w)<.62))return;
+ for(const w of o.c?[-.28,.28]:[0])MVIZ.push([x+c+sin(r)*w,z+e+cos(r)*w,r+q*.12,o.b,KAM.Z]);if(MVIZ.length>260)MVIZ.splice(0,MVIZ.length-260);
  if(k==='ben'&&!DOKN||o.c)for(let i=0;i<2;i++)pt(x+c,yk(x,z)+.08,z+e,-sin(r)*rr(.1,.5)+rr(-.3,.3),rr(.4,.9),-cos(r)*rr(.1,.5)+rr(-.3,.3),.45,.11,0xffffff,.7,2.4)}
 {const _c=yerCiz;yerCiz=function(){_c();if(MVD!==0||!kynBu()||YR.kus||BG[0]!==3)return;const Z=KAM.Z,dt=Math.max(.001,Math.min(.1,Z-(mvIz.z||Z)));mvIz.z=Z;
  const id=kynP().id;if(MVIK!==id||mvIz.y!==YR){MVIK=id;mvIz.y=YR;MVIZ=[];MVSN.clear()}
