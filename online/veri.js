@@ -58,10 +58,13 @@ function gunDon(){for(const q of G.gorev)if(!q.bit&&G.gun>q.son){q.bit=2;san('so
 /* maaş ve hayvan bakımı: oyun açıkken yarım saatte bir */
 function masrafOde(){const a9=G.altin,bk=bakim();G.altin=Math.max(0,G.altin-bk);if(!bk||G.altin)G.bkY=0;else if(!G.bkY){G.bkY=1;pop('Sürünün bakım parası çıkmadı, hayvanlar surat asıyor','#ff9aa8')}if(bk&&!G.altin)for(const h of G.hay)h.yor=Math.min(95,h.yor+6);const u=ulufe();if(G.altin>=u)G.altin-=u;else{G.altin=0;if(G.as.length){const a=G.as.pop();pop(a.ad+' ulufesini alamayınca ayrıldı','#ff9aa8')}}
  gid9('yol',a9-G.altin);return a9-G.altin}
-function gunGec(dinlen){G.erzak=Math.max(0,G.erzak-(mod==='harita'&&!dinlen?yem():yemD()));for(const h of G.hay){if(G.erzak<=0)h.can-=9;else h.can=Math.min(100,h.can+(dinlen?25:2));h.yor=kl(h.yor+(dinlen?-60:(HAYV[h.t].h?7:5)*(G.p.yol>=10?.5:1))*(yukN()>yukM()?1.6:1),0,100);if(h.yor>=100)h.can-=8}
+/* tek başına atla yolda: askeri ve yükü olmayan, kervanının içinde olmayan oyuncu. Köyde hep bir yük katırı kalır, o boşken peşinden gelmez (3101R) */
+const acKis=()=>tekYol()?'Karnın aç, yavaşladın. Şehirde erzak al':'Herkes aç: yavaşladınız, canlar azalıyor. Erzak alın',tekYol=()=>!!G?.kyn&&!SHD&&!kynIc()&&!G.as.length&&!ydYan().length&&!yukN(),hayGr=()=>tekYol()?[ahBen()].filter(Boolean):G.hay,
+ acYaz=()=>tekYol()?'Erzağın bitti, karnın aç. Dörtte bir yavaş gidiyorsun. Şehirde handan ya da fırından erzak al':`Erzak bitti, herkes aç. Dörtte bir yavaş gidiyorsunuz, ${G.as.length?'hayvanların ve askerlerin':'hayvanların'} canı azalıyor. Şehirde handan ya da fırından erzak al`;
+function gunGec(dinlen){const tk=tekYol();G.erzak=Math.max(0,G.erzak-(mod==='harita'&&!dinlen?yem():yemD()));for(const h of G.hay){if(G.erzak<=0){if(!tk)h.can-=9}else h.can=Math.min(100,h.can+(dinlen?25:2));h.yor=kl(h.yor+(dinlen?-60:(HAYV[h.t].h?7:5)*(G.p.yol>=10?.5:1))*(yukN()>yukM()?1.6:1),0,100);if(h.yor>=100)h.can-=8}
  G.hay=G.hay.filter(h=>{if(h.can>0||h.yo||G.hay.length===1){h.can=Math.max(5,h.can);return true}pop(h.ad+' yolda kaldı','#ff9aa8');return false});
  for(const a of G.as)a.can=Math.min(amax(a),a.can+(dinlen?40:6)-(G.erzak<=0?8:0));G.as=G.as.filter(a=>a.can>0);G.p.can=Math.min(pmax(),G.p.can+(dinlen?60:7));
- if(mod==='harita'){grupDoldur();masrafOde()}if(G.erzak<=0)pop('Erzak bitti! Hayvanlar aç','#ff9aa8');kaydet()}
+ if(mod==='harita'){grupDoldur();masrafOde()}if(G.erzak<=0)pop(acKis(),'#ff9aa8');kaydet()}
 /* dolaşan gruplar */
 function grupEkle(t){t??=sec(['eskiya','eskiya','eskiya','eskiya','tuccar','tuccar','devriye','yolcu']);let x,z,n=0;do{x=Math.round(kl((G?.x??SEH.halep.x)+rr(-95,95),4-DYX,DYX-4));z=Math.round(kl((G?.z??SEH.halep.z)+rr(-36,36),4-DYZ,DYZ-4));n++}while(n<60&&(!gecer(x,z)||Math.hypot(x-(G?.x??SEH.halep.x),z-(G?.z??SEH.halep.z))<24||Object.values(SEH).some(s=>Math.hypot(s.x-x,s.z-z)<8)));
  const b=Math.min(1,G.p?olG()/45:0),nn=t==='eskiya'?ri(2,3+Math.round(b*9)):t==='devriye'?ri(6,12):t==='tuccar'?ri(3,7):1;G.grup.push({id:Math.random(),c:ri(0,CETE.length-1),t,x,z,n:nn,hx:x,hz:z,r:0})}
