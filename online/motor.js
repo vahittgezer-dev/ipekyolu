@@ -6,6 +6,9 @@ AOV=KLT>2?1:0;
 /* İpek Yolu Kervanı: 3B motor (şehir, harita ve savaş alanı aynı motoru kullanır). Dış kütüphane yok, saf WebGL2: gölge, ışık, araziyi köşe gölgelendiricisi kurar. */
 const cv=document.createElement('canvas');cv.id='cv';
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'});
+/* işlemcinin içindeki ekran kartı (Intel Iris, UHD, AMD Radeon Graphics) en güzel görüntüde saniyede 11 kare veriyordu, hafifte 40: bilgisayarda böyleyse hafif başla, oyuncu Ayarlar'dan yükseltebilir */
+const ZYF=(()=>{try{if(!gl||matchMedia('(pointer:coarse)').matches)return 0;const e=gl.getExtension('WEBGL_debug_renderer_info'),r=String(gl.getParameter(e?e.UNMASKED_RENDERER_WEBGL:gl.RENDERER));return/nvidia|geforce|radeon (rx|pro)|\barc\b|apple/i.test(r)?0:/intel|iris|uhd|hd graphics|radeon(\(tm\))? (vega|graphics|r\d)|vega \d|basic render|swiftshader|llvmpipe/i.test(r)?1:0}catch(e){return 0}})();
+if(ZYF&&KLS<0){KLT=Math.min(KLT,1);AOV=0}
 if(!gl){document.getElementById('kart').hidden=false;document.getElementById('kart').innerHTML='<div><h2>3B açılamadı</h2><p>Bu tarayıcı WebGL2 desteklemiyor. Başka bir tarayıcıda dene.</p></div>';throw Error('webgl2 yok')}
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,kl=(v,a=0,b=1)=>v<a?a:v>b?b:v,lp=(a,b,t)=>a+(b-a)*t,
  ys=(a,b,v)=>{v=kl((v-a)/(b-a));return v*v*(3-2*v)},h=n=>{const x=sin(n*127.1+3.7)*43758.5453;return x-Math.floor(x)};
@@ -453,7 +456,7 @@ const pl=(x,y,z,g)=>{if(YD){const X=x;x=YD[0]*X+YD[6]*z+YD[9];z=YD[2]*X+YD[8]*z+
 function izdus(x,y,z){if(RAK)y+=rel(x,z);const m=VPs,w=m[3]*x+m[7]*y+m[11]*z+m[15];return[(.5+(m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5)*EKW,(.5-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5)*EKH,w>0]}
 function parca(dt){for(let i=PR.length;i--;){const p=PR[i];p.t+=dt;if(p.t>p.o){PR[i]=PR[PR.length-1];PR.pop();continue}p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.s=Math.max(.02,p.s+p.b*dt)}}
 function resim(){
- const KU=KAM.kutu,W=KU||cv.clientWidth,Hh=KU||cv.clientHeight;if(!W||!Hh)return;const dp=KU?1:KAM.ici||KAM.net?Math.min(devicePixelRatio||1,2)*Math.max(.8,oz):Math.min(devicePixelRatio||1,KLT>1?2.2:KLT?2:1.4)*oz,w=Math.round(W*dp),hh=Math.round(Hh*dp);if(!KU){EKW=W;EKH=Hh}if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}
+ const KU=KAM.kutu,W=KU||cv.clientWidth,Hh=KU||cv.clientHeight;if(!W||!Hh)return;const dp=KU?1:KAM.ici||KAM.net?Math.min(devicePixelRatio||1,2)*Math.max(.8,oz):Math.min(devicePixelRatio||1,KLT>1?2.2:KLT?2:1.4,ZYF&&KLS<0?Math.sqrt(1.15e6/(W*Hh)):9)*oz,w=Math.round(W*dp),hh=Math.round(Hh*dp);if(!KU){EKW=W;EKH=Hh}if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}
  const L=isik(KAM.gun),Z=KAM.Z;if(BG[0]===1&&L.n<.3&&!KU){const v=kl(1-Math.min(KAM.gun,1-KAM.gun)/.12);L.d=nrm(L.d.map((q,i)=>lp(q,[.66,.52,.36][i],v)));L.c=L.c.map((q,i)=>q*lp(1,[1.12,1.04,.92][i],v));L.u=L.u.map(q=>q*lp(1,.86,v))}
  const [ox,oy]=KAM.yer;dy.yer.n=0;hed=dy;{const q=KAM.yo||1,k=2.4*q;const yn=KAM.ykn||1,yr=KAM.ykr||1;for(let j=0;j<yr;j++)for(let i=0;i<yn;i++)ek('yer',nd(I,Math.round(ox/k)*k+(i-(yn-1)/2)*78*k,0,Math.round((oy+(KAM.ya||0))/k)*k+j*102*k),q,1,-q,0xffffff,2);if(BG[0]===1)ek('kutu',nd(I,ox,-.62,oy-60),900,.4,700,0x2b7f9c,10)};if(KMTD)kumMip();yukle(dy,gl.DYNAMIC_DRAW);
  const as=w/hh;let tv=KAM.yz,th=tv*as;if(th>.95){th=.95;tv=th/as}
