@@ -1,0 +1,15 @@
+/* ---------- çarşıda aldığını hamal sırtlar, devenin yanına götürür ---------- */
+let HMLL=[],HMSN=null;const hamN=m=>HMLL.reduce((a,q)=>a+(q.m===m?q.n:0),0);
+/* kısa yol: ızgarada genişleyen arama, sonra düzleştirilir */
+function hamYol(x0,z0,x1,z1){const S=.8,X0=-34,Z0=-34,N=86,ix=(x,z)=>Math.round((x-X0)/S)+N*Math.round((z-Z0)/S),bos=(x,z)=>(!PS||planAc(x,z)>.35)&&!KUT.some(k=>abs(k[0]-x)<k[2]+.4&&abs(k[1]-z)<k[3]+.4)&&!CRP.some(c=>Math.hypot(c[0]-x,c[1]-z)<c[2]+.4),b=new Int8Array(N*N),g=new Int32Array(N*N).fill(-1),yr=i=>[X0+(i%N)*S,Z0+Math.floor(i/N)*S],ac=i=>b[i]||(b[i]=bos(...yr(i))?1:2);
+ const yak=i=>{if(ac(i)<2)return i;let e=1e9,y=i;for(let p=-6;p<=6;p++)for(let q=-6;q<=6;q++){const j=i+p+q*N,d=p*p+q*q;if(d<e&&j>=0&&j<N*N&&ac(j)<2){e=d;y=j}}return y},a=yak(ix(x0,z0)),e=yak(ix(x1,z1));if(a<0||e<0||a>=N*N||e>=N*N)return null;b[a]=b[e]=1;const Q=[a];g[a]=a;for(let h=0;h<Q.length&&g[e]<0;h++){const i=Q[h];for(const d of[1,-1,N,-N,N+1,N-1,-N+1,-N-1]){const j=i+d,c=j%N;if(j<0||j>=N*N||abs(c-i%N)>1||g[j]>=0||ac(j)>1)continue;if(d%N&&abs(d)>1&&(ac(i+Math.round(d/N)*N)>1||ac(i+d-Math.round(d/N)*N)>1))continue;g[j]=i;Q.push(j)}}
+ if(g[e]<0)return null;let l=[];for(let i=e;i!==a;i=g[i])l.push(yr(i));l.reverse();for(let t=0;t<3;t++)l=l.map((p,i)=>i&&i<l.length-1?[(l[i-1][0]+p[0]*2+l[i+1][0])/4,(l[i-1][1]+p[1]*2+l[i+1][1])/4]:p);return l}
+function hamBas(m,n){const[x,z]=parkY(0),l=hamYol(P.x,P.z,x-2.4,z-2.9);if(!l||l.length<7)return;/* dibinden başlamasın */HMLL.push({m,n,l:l.slice(2),i:0,x:l[1][0],z:l[1][1],ry:Math.atan2(l[2][0]-l[1][0],l[2][1]-l[1][1]),f:0,t:0,no:HMLL.length*7+G.gun})}
+function hamAdim(dt){if(!G||mod!=='sehir'||KG||GR||KL||IC){if(KG||mod!=='sehir'){HMLL=[];HMSN=null}return}
+ const y={};for(const m in G.mal)y[m]=G.mal[m].n;if(HMSN&&HMSN.g===G&&HMSN.s===G.sehir&&!ACQ){for(const m in y){const a=y[m]-(HMSN.y[m]||0);if(a>0&&HMLL.length<3&&PRK)hamBas(m,a)}}HMSN={g:G,s:G.sehir,y};
+ for(const w of HMLL){w.t+=dt;if(w.kon){w.kon+=dt;continue}const p=w.l[w.i],dx=p[0]-w.x,dz=p[1]-w.z,d=Math.hypot(dx,dz),yk2=Math.hypot(P.x-w.x,P.z-w.z)<1.1&&w.t>2.5;if(d<.35){if(++w.i>=w.l.length)w.kon=.001;continue}let e=Math.atan2(dx,dz)-w.ry;e=Math.atan2(sin(e),cos(e));w.ry+=e*Math.min(1,dt*9);const v=(yk2?1.6:3.5)*dt;w.x+=dx/d*Math.min(v,d);w.z+=dz/d*Math.min(v,d);w.f+=v*3.6;
+  if(w.i===w.l.length-1&&d<.5)w.kon=.001}
+ for(const w of HMLL)if(w.kon>.42&&!w.bt){w.bt=1;w.n=0;if(Math.hypot(P.x-w.x,P.z-w.z)<16)ses('vur');tz(w.x,.1,w.z+.8,4,.6)}HMLL=HMLL.filter(w=>!(w.kon>1.7)&&w.t<45)}
+function hamCiz(){for(const w of HMLL){const k=w.kon||0,u=ys(0,.4,k),g=ys(1.2,1.7,k),o={w:k?0:.62,f:w.f,e:0,eg:k?lp(.42,.75,u)*(1-ys(.45,.8,k)):.42,bas:-.22,kol:k>.45?-.4:-2.3,dir:-1.3,kol2:k>.45?-.4:-2.3,dir2:-1.3,...(k>.8?{an:'sevin',konus:1,eg:0}:{})};koylu(w.x,-g*.0,w.z,k>.5?w.ry+PI*ys(.5,.9,k):w.ry,w.no,o);if(!w.bt){const m=nd(I,w.x,0,w.z,0,w.ry);tane(nd(m,0,lp(.98+abs(sin(w.f))*.04,.05,u),lp(-.42,.75,u),lp(-.35,0,u)),w.m,.74);if(w.n>1&&u<.1)tane(nd(m,0,1.42,-.5,-.35),w.m,.6)}}}
+{const _a=sehirAdim;sehirAdim=function(dt){_a(dt);hamAdim(dt)}}
+{const _c=sehirCiz;sehirCiz=function(...a){_c(...a);if(HMLL.length&&!GR&&!KG)hamCiz()}}

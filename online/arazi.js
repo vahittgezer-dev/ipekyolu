@@ -1,0 +1,14 @@
+/* Savaş nerede çıktıysa oranın toprağında geçer (3013F). myYer(x,z): haritadaki noktadan zemin, ağaç, kar, dağ, orman okur.
+   MYB: şu anki savaş alanı. meydansv.js'in alanKur'u renkleri MYB'den alır; yol pususu (savasKur) ve yol kenarına inilen yer (yerZemin) de buradan boyanır */
+const MYT={yesil:{ad:'Çayırlık',c:.86,tr:[[.62,.7,.36],[.47,.58,.27]],tp:0x6f8a3c,ot:0x86984a,ag:['yuvarlak','yuvarlak','cam'],ck:18,tas:0xa8765a},step:{ad:'Bozkır',c:.5,tr:[[.80,.69,.42],[.66,.58,.31]],tp:0x9a8a4a,ot:0xa8975a,ag:['kavak','yuvarlak','kavak'],ck:7,tas:0xa8765a},col:{ad:'Çöl',c:.2,tr:[[.93,.71,.5],[.82,.6,.42]],tp:0xc99a62,ot:0xb39a5a,ag:['palm','palm','palm'],ck:0,tas:0xb9805a},kar:{ad:'Karlı düzlük',c:.86,tr:[[.62,.68,.42],[.5,.56,.34]],tp:0xe9eef4,ot:0x9aa08a,ag:['cam','cam','yuvarlak'],ck:0,tas:0x8d8a88}};
+let MYB=null;
+function myYer(x,z){const en=(a,r)=>{let m=0;for(let i=0;i<7;i++){const t=i*1.047,q=i?r:0;m=Math.max(m,a(x+cos(t)*q,z+sin(t)*q)||0)}return m},b=yBolge(x,z),col=HY.oku(HY.col,x,z)>.4,kr=!col&&(HY.oku(HY.kar,x,z)>.45||b==='kar'||typeof mvI==='function'&&mvI()===0&&G?.kyn),k=col?'col':kr?'kar':b==='col'||b==='step'?'step':'yesil',o=!col&&htOrm(x,z)>.4||!col&&en(htOrm,2)>.6,d=en(hr,5)>4.6;const ds=d?k==='col'?{tr:[[.86,.58,.42],[.72,.46,.33]],tas:0xa8603f}:{ck:3,ag:['cam','cam','yuvarlak'],tas:0x8d867a,...(kr?{}:{tr:[[.66,.63,.48],[.53,.52,.40]],ot:0x8f8f5a,tp:0x8a8462})}:0;return{...MYT[k],...ds,k,kar:kr,or:o,dg:d,ad:d?kr?'Karlı dağ yolu':col?'Kızıl kayalıklar':'Dağ yamacı':o?kr?'Karlı orman':'Orman kıyısı':MYT[k].ad}}
+const myBoya=b=>{MYB=b;TR[0]=b.tr[0];TR[1]=b.tr[1];BG[1]=b.c;durK=''};
+{const _a=meyAc;meyAc=function(){_a();const g=!MEYHZ&&!S?.il&&G?.kyn&&G.x!=null;myBoya(g?myYer(G.x,G.z):{...MYT.yesil,k:'yesil'});if(g)setTimeout(()=>mod==='meydan'&&pop(MYB.ad),1200)}}
+{const _s=savasKur;savasKur=function(g){_s(g);if(!g.giris)myBoya(myYer(G.x,G.z))}}
+{const _z=yerZemin;yerZemin=function(){_z();if(!kynBu()&&!YR?.ys)myBoya(myYer(YR.x,YR.z))}}
+/* alanın kendi süsü: orman sıklaşır, dağ ufku kapatır */
+{const _k=alanKur;alanKur=function(){_k();const b=MYB,m=mod==='meydan'&&S?.tk;if(!b||!m&&mod!=='savas'&&!(mod==='yer'&&BG[0]===2&&!YR?.ys))return;const R0=m?54:42;
+ if(b.or)for(let i=0;i<(m?84:34);i++){const a=i*2.39996,r=R0+h(i+61)*(m?34:26),x=cos(a)*r*(m?.86:1),z=sin(a)*r*(m?1.12:1);if(m&&Math.abs(x)<46&&Math.abs(z)<70)continue;agac(x,z,b.ag[i%3],i+5,m?1.9:1.3)}
+ if(b.dg)for(let i=0;i<15;i++){const a=i/15*6.283+h(i)*.25,r=(m?98:86)+h(i+7)*14,c=b.k==='col'?0xb0704a:b.kar?0x9a9cab:0x9a8672;ek('dag'+i%3,nd(I,cos(a)*r,-2,sin(a)*r,0,h(i+3)*6.3),40+h(i)*22,(m?32:24)+h(i+11)*26,38+h(i+5)*20,c,118)}
+ if(b.dg)for(let i=0;i<(m?30:14);i++){const a=i*2.4+1,r=(m?30:30)+h(i+17)*(m?30:10),x=cos(a)*r,z=sin(a)*r*(m?1.15:1),q=1.3+h(i)*(m?2.4:1.6);if(m&&(Math.abs(x)<13||Math.abs(z)<9||Math.hypot(x-MEYTX,z)<19||Math.hypot(x-44,z)<13))continue;kaya(x,z,q,i+40,b.tas);CRP.push([x,z,q*.9])}}}

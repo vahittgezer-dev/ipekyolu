@@ -1,0 +1,20 @@
+/* Hücum, okçuların geride durması ve vuruş sayıları (3012F) */
+/* ---------- hücum: yakın dövüşenler hedefe koşar, okçu yerinde kalır. Bir daha basınca toplanırlar ---------- */
+const meyYkn=T=>T.u.some(u=>!u.olu&&u.t!=='sen'&&!slM(u).ok);
+function meyHcm(T,en){if(T.olu||S.bit||S.kur||!meyYkn(T))return 0;let m=34;en=en||(T.hedef&&meyVar(T.hedef)&&Math.hypot(T.hedef.x-T.x,T.hedef.z-T.z)<m?T.hedef:null);if(!en)for(const q of S.T)if(meyDus(q,T)&&meyVar(q)&&q.kor<=S.t){const d=Math.hypot(q.x-T.x,q.z-T.z);if(d<m){m=d;en=q}}if(!en)return 0;
+ T.hcm=S.t||.01;T.hcH=en;if(T.ben)T.hedef=en;for(const u of T.u)if(!u.olu&&u.t!=='sen'&&!slM(u).ok){u.ds=0;if(meyYak(u.x,u.z,30)&&Math.random()<.6)meyToz(u.x,u.z,.8,4)}if(T.ben){ses('nara');ses('davul');meySars(.08)}return 1}
+/* her karede: hücum ne zaman biter, okçular ne kadar geride durur */
+function meyGeri(T,D,dt){if(T.hcm){const H=T.hcH;if(!H||!meyVar(H)||Math.hypot(H.x-T.x,H.z-T.z)>38||S.t-T.hcm>30||!meyYkn(T)||T.kac)T.hcm=0}const y=meyYkn(T)&&D.some(q=>Math.hypot(q.x-T.x,q.z-T.z)<20)?1:0;T.gr9=lp(T.gr9||0,y,Math.min(1,dt*1.4))}
+/* okçu kavga başlayınca menziline göre geri çekilir, düşman dibine gelirse biraz daha kaçar */
+function meyOkGr(T,u,M,dt){const h2=u.h,yk9=h2&&!h2.olu&&!MEYT[h2.t].ok&&Math.hypot(h2.x-u.x,h2.z-u.z)<5.5;u.kc9=kl((u.kc9||0)+(yk9?5:-1.6)*dt,0,7);return kl(M.y*.42-4.4,0,6.2)*(T.gr9||0)+u.kc9}
+EY.mhc=()=>{const T=S?.T?.[0];if(!T||S.bit||kilit||S.kur)return;if(T.hcm){T.hcm=0;ses('tik');return pop('Toplanın!','#ffe2a0')}if(!meyHcm(T))pop(meyYkn(T)?'Yakında düşman yok':'Hücum edecek askerin kalmadı','#ffe2a0')};
+IK.hc9='<path d="M4 20 15 9M12 5l7 7M14 10l6-6M4 16l4 4M20 20l-5-5M4 4l6 6"/>';
+const meyHcDug=T=>{const t=T.okt||(T.at8?'ates':'duz'),c=t==='ates'?'at8':t==='zirh'?'zr8':t==='at'?'au8':'';return`<button data-a="mhc" id="mhc">${ik('hc9',24)}<span>Hücum</span></button>${T.okM||meyOkV(T)?`<button data-a="mok" class="${c}" aria-label="Ok çeşidi">${ik('ok9',24)}<span>${OKT[t]?.k||'Düz ok'}</span><u id="mok9">${meyOkSay(T)}</u></button>`:''}`};
+/* taslakta kare sayısı görünür: telefonlarda neyin yavaşlattığını anlamak için */
+let MFP=0,MFT=0,MFN=0;
+function meyHcCiz(){const T=S?.T?.[0],e=$('mhc');if(e&&T){const v=T.hcm?'ac':meyYkn(T)?'':'yok';if(e.className!==v){e.className=v;e.children[1].textContent=v==='ac'?'Toplan':'Hücum'}}const t=performance.now();if(!MFT||t-MFT>3e3){MFT=t;MFN=0}MFN++;if(t-MFT>1e3){MFP=Math.round(MFN*1e3/(t-MFT));MFT=t;MFN=0;let f=$('mfps');if(!f&&$('mcx')){f=document.createElement('i');f.id='mfps';$('mcx').after(f)}if(f)f.textContent=`${MFP} kare, ${KLT}/${Math.round(oz*100)}`}}
+/* ---------- vuruş sayıları: her vuruş ayrı yazar, vurulan askerin başından çıkar, onunla yürür. Yazı hasarla büyür ---------- */
+function meyRak(h,n,k){if(n*10<.5)return;const L=S.sy??=[];if(L.length>21){/* yer kalmadıysa en küçük vuruş gider */let i=0;L.forEach((q,j)=>{if(q.n<L[i].n)i=j});if(L[i].n>n)return;L.splice(i,1)}let s=0;while(L.some(q=>q.s===s))s++;const a=h.sy9=((h.sy9||0)+1)%3;L.push({h,n,k,t:S.t,s,yn:[0,-1,1][a],y:(h.k>1?3:2.15)+(h.t==='sen'?2.1:MEYT[h.t].m?.95:0)})}
+function meySayi(){const e=$('mys');if(!e)return;const L=S.sy=(S.sy||[]).filter(q=>S.t-q.t<.9);while(e.children.length<22)e.append(document.createElement('b'));for(let i=0;i<22;i++){const d=e.children[i],q=L.find(q=>q.s===i),gz=()=>{if(d.className!=='x')d.className='x'};if(!q){gz();continue}const h=q.h,u=(S.t-q.t)/.9;if(!h.olu||q.X==null){q.X=h.x;q.Z=h.z}
+ const y=meyY(q.X,q.Z)+q.y+ys(0,1,u)*.9,p=izdus(q.X,y,q.Z);if(!p[2]||p[1]<70){gz();continue}const p2=izdus(q.X,y+1,q.Z),m=Math.abs(p2[1]-p[1]),n=Math.round(q.n*10),v=kl(u/.2),
+ /* 50 küçük, 200 orta, 600 ve üstü kocaman */b=kl(m/26,.8,1.35)*kl(.42+Math.sqrt(n)/17,.6,2.1)*(1+.45*(1-v)*(1-v));d.className=q.k;const t=q.yz||''+n;if(d.textContent!==t)d.textContent=t;d.style.opacity=(1-ys(.6,1,u)).toFixed(2);d.style.zIndex=n>999?999:n;d.style.transform=`translate(${(p[0]+q.yn*m*.55*ys(0,.5,u)).toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%) scale(${b.toFixed(2)})`}}
