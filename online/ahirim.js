@@ -91,7 +91,7 @@ function ahCiz(q,x,y,z,ry,f,w){const s=ahYv(q)?lp(.8,.5,kl((q.yv-G.gun)/2)):1,b=
 function ahNok(){YER=YER.filter(q=>q.id!=='atim'&&q.id!=='ahr');if(!KHN||YR.bn)return;const b=ahBen(),g=KHH.find(g=>g.bn9);if(b&&g)YER.push({id:'atim',ad:'',nx:g.x,nz:g.z,ry:0,dg:`${b.ad}: ${devMi(b)?'deveye':'ata'} bin`,f:ahBn,r:2.9,yok:1});YER.push({id:'ahr',ad:'',nx:KHN.x-1,nz:KHN.z,ry:0,dg:'Hayvanlarına bak',f:ahAc,r:4.6,yok:1})}
 function ahBn(){const b=ahBen(),g=KHH.find(g=>g.bn9);if(!b||!g||kilit)return;P.x=g.x;P.z=g.z;P.ry=g.r;YR.bn=1;yakin=null;KHSN='';ses(devMi(b)?'deve':'at');nokKur();hud()}
 EY.ahin=()=>{if(!biniyor())return;YR.bn=0;YR.bx=[P.x,P.z,P.ry];P.x-=cos(P.ry)*1.7;P.z+=sin(P.ry)*1.7;KHSN='';ses('at');nokKur();hud()};
-{const _y=yuru;yuru=function(dt,hz){if(!biniyor())return _y(dt,hz);const f=P.f,r=P.ry;_y(dt,hz*1.85*bnE({bf:ahBf([ahBen()])},0));let d=P.ry-r;d=Math.atan2(sin(d),cos(d));P.ry=r+d*.72;P.f=f+P.v*dt*(P.w>.72?1.15:2);if(P.w>.35&&Math.floor(P.f/PI)!==Math.floor(f/PI))ses('nal')}}
+{const _y=yuru;yuru=function(dt,hz){if(!biniyor())return _y(dt,hz);const f=P.f,r=P.ry;_y(dt,hz*1.85*bnE({bf:ahBf([ahBen()])},0));let d=P.ry-r;d=kl(Math.atan2(sin(d),cos(d))*.72,-5.5*dt,5.5*dt);/* baktığı yöne gider, yan kaymaz */P.x+=(sin(r+d)-sin(P.ry))*P.v*dt;P.z+=(cos(r+d)-cos(P.ry))*P.v*dt;P.ry=r+d;P.f=f+P.v*dt*atHiz(devMi(ahBen()),P.w>.75);if(P.w>.35&&Math.floor(P.f/PI)!==Math.floor(f/PI))ses('nal')}}
 {const _k=kamera;kamera=function(dt){if(!biniyor())return _k(dt);const u=P.uz;P.uz=(u||1)*1.3;_k(dt);P.uz=u}}
 {const _h=yerHud;yerHud=function(){return biniyor()?B('ahin',devMi(ahBen())?'Deveden in':'Attan in','class="nar"'):_h()}}
 /* binekteyken kimseyle konuşulmaz: inince herkes geri gelir */

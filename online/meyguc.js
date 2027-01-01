@@ -64,7 +64,7 @@ function meyGucAdim(dt){S.yg=(S.yg||[]).filter(q=>q.bit>S.t);for(const q of S.yg
   if(meyKmt(T)&&T.kmC&&meyVar(T.kmA)){const dx=T.kmA.x-T.x,dz=T.kmA.z-T.z,d=Math.hypot(dx,dz)||1;if(d>6.5){T.x+=dx/d*3.4*dt;T.z+=dz/d*3.4*dt}}
   if(T.kmt&&!meyVar(T.kmA||{u:[],olu:1}))T.kmt=0}}
 /* atlının dörtnala gidişi: true dönerse bu adımda başka iş yapmaz */
-function meyDrt(T,u,D,dt){const q=u.drt;if(S.t>q.bit){u.drt=null;return 0}const v=17,x=u.x+sin(q.a)*v*dt,z=u.z+cos(q.a)*v*dt;if(Math.abs(x)<MEYW+2&&Math.abs(z)<MEYL+2){u.x=x;u.z=z}else q.bit=0;u.w=1;u.f+=v*dt*1.4;let e=q.a-u.ry;e=Math.atan2(sin(e),cos(e));u.ry+=e*Math.min(1,dt*12);if(meyYak(u.x,u.z,28)&&Math.random()<dt*14)tz(u.x,meyY(u.x,u.z)+.1,u.z,2,1);
+function meyDrt(T,u,D,dt){const q=u.drt;if(S.t>q.bit){u.drt=null;return 0}const v=17,x=u.x+sin(q.a)*v*dt,z=u.z+cos(q.a)*v*dt;if(Math.abs(x)<MEYW+2&&Math.abs(z)<MEYL+2){u.x=x;u.z=z}else q.bit=0;u.w=1;u.f+=v*dt*(MEYT[u.t].m?atHiz(u.dv,1,u.t==='sen'?1.89:1.02):1.4);let e=q.a-u.ry;e=Math.atan2(sin(e),cos(e));u.ry+=e*Math.min(1,dt*12);if(meyYak(u.x,u.z,28)&&Math.random()<dt*14)tz(u.x,meyY(u.x,u.z)+.1,u.z,2,1);
  for(const E of D)for(const h of E.u){if(h.olu||q.h.has(h)||Math.hypot(h.x-u.x,h.z-u.z)>(u.k>1?2.6:1.9))continue;q.h.add(h);const y=sin(q.a)*(h.z-u.z)-cos(q.a)*(h.x-u.x)>0?1:-1;h.pvx=(sin(q.a)*.5-cos(q.a)*y)*6;h.pvz=(cos(q.a)*.5+sin(q.a)*y)*6;h.kd=S.t;if(meySv(T,'drt')>2)h.sk=S.t+(h.t==='sen'?.6:1.2);u.vt=S.t;meyVur(T,u,E,h,MEYT.atli.g*1.5*meyPip(u)*meyKat(T,'atli'));if(T.olu)return 1}return 1}
 /* ---------- pasifler ---------- */
 /* vuran takımın pasifi vuruşu, yiyenin pasifi yarayı değiştirir. b: vuruşun yönü (eksi arkadan) */

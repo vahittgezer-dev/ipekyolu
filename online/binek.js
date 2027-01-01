@@ -9,12 +9,17 @@
   const kare=o=>{const M={},ek2=(ad,u,rx=0,ry=0,rz=0)=>{const j=J[ad];M[ad]=nd(nd(M[u],j[0],j[1],j[2],rx,ry,rz),-j[0],-j[1],-j[2])};M.govde=nd(nd(I,0,1.1+(o.y||0),o.z||0,o.g||0),0,-1.1,0);ek2('boyun','govde',o.b||0,o.by||0);ek2('bas','boyun',o.k||0,o.ky||0,o.kz||0);ek2('kuyruk','govde',(o.kq||[0])[0],0,(o.kq||[0,0])[1]||0);['ol','or','al','ar'].forEach((q,i)=>{const[a,b]=o.a?.[i]||[0,0];ek2(q+'u','govde',a);ek2(q+'a',q+'u',b)});for(const k of K)for(const v of M[k])F.push(Math.max(-32767,Math.min(32767,Math.round(v*8192))))},
   ekle=(ad,n,f)=>{an[ad]=[F.length/12/K.length,n];for(let i=0;i<n;i++)kare(f(i/n,i))};
   ekle('dur',10,u=>({b:S(u*P2)*.025,k:-S(u*P2+.6)*.02,kq:[S(u*P2)*.03,S(u*P2)*.16]}));
-  /* yürüyüş: geriden öne dört ayrı basış */const ayak=(p,A,B,on)=>{const s=S(p),h=Math.max(0,Math.cos(p));return[-A*s-(on?.04:0),(on?B:B*.85)*Math.pow(h,1.3)+(on?0:.08*Math.max(0,s))]};
-  ekle('yur',16,u=>{const p=u*P2,A=dv?.36:.4,B=dv?.6:.7;return{b:S(2*p)*.045,k:-S(2*p+.5)*.035,g:S(2*p)*.012,kq:[.05,S(p)*.18],a:[ayak(p,A,B,1),ayak(p+PI,A,B,1),ayak(p+(dv?.25:-PI/2),A,B),ayak(p+PI+(dv?.25:-PI/2),A,B)]}});
-  /* dörtnala: arkalar iter, önler uzanır, gövde ok gibi iner kalkar */
-  ekle('kos',16,u=>{const p=u*P2,A=dv?.58:.78,B=dv?1:1.35;return{g:-S(p+.5)*(dv?.07:.11),y:.02*S(p),b:(dv?.1:.2)+S(p+.9)*(dv?.09:.15),k:-.12-S(p+1.2)*(dv?.07:.1),kq:[.75+S(p)*.12,S(p)*.1],a:[ayak(p+PI*.92,A,B,1),ayak(p+PI*1.12,A,B,1),ayak(p-.12,A,B),ayak(p+.3,A,B)]}});
+  /* adımlar (3101F): toynak yere değdiği sürece yerinde kalır. Gövdenin o anki yerinden kalça bulunur, diz iki kemiğin boyundan hesaplanır.
+     ad: S basışın yarı boyu, D yerde kalma payı, h kaldırma, fz [ol,or,al,ar] basış sırası. Bir turda alınan yol 2S/D, atHiz bunu kullanır */
+  const KB=J.olu[1]/.88,aci=(y,z)=>Math.atan2(-z,-y),bacak=(o,hd)=>{const g=o.g||0,c=Math.cos(g),s=S(g),Y0=1.1+(o.y||0);return['ol','or','al','ar'].map((q,i)=>{const H=J[q+'u'],N=J[q+'a'],y=H[1]-1.1,hy=Y0+y*c-H[2]*s,hz=(o.z||0)+y*s+H[2]*c,a=Math.hypot(H[1]-N[1],H[2]-N[2]),b=N[1],[fy,fz]=hd[i],dy=fy-hy,dz=N[2]+fz-hz,d=Math.min(Math.hypot(dy,dz),(a+b)*.9995),F=aci(dy,dz),k=(i<2?-1:1)*Math.acos(kl((a*a+d*d-b*b)/(2*a*d),-1,1)),u=F+k,ky=-Math.cos(u)*a,kz=-S(u)*a,L=aci(-Math.cos(F)*d-ky,-S(F)*d-kz),U=u-aci(N[1]-H[1],N[2]-H[2])-g;return[U,L-g-U]})},
+   AD=dv?{yur:{S:.5,D:.64,h:.24,fz:[.1,.6,0,.5]},kos:{S:.56,D:.42,h:.42,fz:[.6,.33,.25,0]}}:{yur:{S:.36*KB,D:.64,h:.2*KB,fz:[.25,.75,0,.5]},kos:{S:.44*KB,D:.42,h:.36*KB,fz:[.6,.33,.25,0]}},
+   adim9=(u,A)=>A.fz.map((f,i)=>{const t=((u-f)%1+1)%1;if(t<A.D)return[0,A.S-2*A.S*t/A.D];const q=(t-A.D)/(1-A.D),e=q*q*(3-2*q);return[A.h*Math.pow(S(q*PI),.8)*(i<2?1.15:1),-A.S+2*A.S*e+S(q*PI)*A.S*.18]}),yuru9=(o,u,A)=>({...o,a:bacak(o,adim9(u,A))});
+  ekle('yur',24,u=>{const p=u*P2;return yuru9({y:-.045*KB+.012*S(2*p+.6),b:S(2*p)*.05,k:-S(2*p+.5)*.04,g:S(2*p)*.01,kq:[.05,S(p)*.18]},u,AD.yur)});
+  /* koşu: arka, çapraz çift, ön. Her an en az bir ayak yerde */
+  const kos9=(u,yn)=>{const p=(u-.14)*P2,c=Math.cos(p);return yuru9({g:-(dv?.045:.075)*c,y:-.065*KB+.022*S(p-.9),b:(dv?.1:.2)+c*(dv?.07:.11),k:-.12-Math.cos(p-.5)*.08,by:yn*.3,ky:yn*.34,kz:-yn*.1,kq:[.75-c*.12,yn?-yn*.3:S(p)*.1]},u,AD.kos)};
+  ekle('kos',24,u=>kos9(u,0));
   /* savaş atı: dönerken boynunu kıran dörtnala, şahlanma, atlama, darbede irkilme, yerinde duramama */
-  if(e==='at'){for(const[ad,y]of[['kosL',1],['kosR',-1]])ekle(ad,16,u=>{const p=u*P2,A=.78,B=1.35;return{g:-S(p+.5)*.11,y:.02*S(p),b:.2+S(p+.9)*.15,by:y*.3,ky:y*.34,kz:-y*.1,k:-.12-S(p+1.2)*.1,kq:[.75+S(p)*.12,-y*.3],a:[ayak(p+PI*.92,A,B,1),ayak(p+PI*1.12,A,B,1),ayak(p-.12,A,B),ayak(p+.3,A,B)]}});
+  if(e==='at'){for(const[ad,y]of[['kosL',1],['kosR',-1]])ekle(ad,24,u=>kos9(u,y));
    /* arka ayaklar yerde kalsın: kalça noktası sabit tutulur */const kal=g=>{const c=Math.cos(g),s=S(g),Y=-.22,Q=-.43;return[Y-(Y*c-Q*s),Q-(Y*s+Q*c)]};
    ekle('sah',18,u=>{const e=ys(0,.3,u)*(1-ys(.66,.95,u)),h=S(u*P2*2.5)*e,g=-.86*e+.1*ys(.86,.95,u)*(1-ys(.95,1,u)),[y,z]=kal(g),c=.3*S(PI*Math.min(1,u*5))*(u<.2?1:0);return{g,y:y-.1*e-.06*c,z,b:-.12*c+.42*e+h*.07,k:.3*e-h*.12,by:h*.07,kq:[.35*e,h*.35],a:[[-1.05*e-h*.42,1.55*e+h*.35],[-.95*e+h*.42,1.5*e-h*.35],[-g-.42*e-.25*c,.78*e+.5*c],[-g-.3*e-.25*c,.62*e+.5*c]]}});
    ekle('zip',18,u=>{const c=ys(0,.13,u)*(1-ys(.15,.27,u)),l=ys(.17,.3,u)*(1-ys(.4,.54,u)),f=ys(.27,.42,u)*(1-ys(.62,.74,u)),i=ys(.56,.7,u)*(1-ys(.8,1,u));return{g:.07*c-.36*l+.27*i,y:-.13*c-.08*i,b:-.12*c+.22*l+.1*f-.25*i,k:.12*l-.2*i,kq:[.3*l+.8*f+.3*i,0],a:[[-.2*c-1.05*f-.5*i,.4*c+1.75*f+.25*i],[-.2*c-.95*f-.36*i,.4*c+1.6*f+.2*i],[-.42*c+.85*l+.35*f-.5*i,.85*c+.1*l+.9*f+.7*i],[-.42*c+.75*l+.3*f-.4*i,.85*c+.1*l+.8*f+.6*i]]}});
@@ -23,11 +28,13 @@
   const OT=dv?[1.55,-1]:e==='at'?[1.62,-.85]:[1.5,-.8];ekle('ot',5,(u,i)=>{const q=(i+1)/5;return{b:OT[0]*q,k:OT[1]*q,g:0,kq:[0,S(i*2)*.2]}});ekle('cig',4,(u,i)=>({b:OT[0]+S(u*P2)*.03,k:OT[1]+S(u*P2+1)*.07,kq:[0,S(u*P2)*.3]}));
   for(const[ad,y]of[['sol',1],['sag',-1]])ekle(ad,3,(u,i)=>{const q=y*(i+1)/3;return{by:q*.42,ky:q*.5,kz:-q*.06}});ekle('esn',2,(u,i)=>({b:-.07*(i+1),k:-.17*(i+1)}));
   if(dv)ekle('cok',6,(u,i)=>{const q=(i+1)/6;return{a:[[-1.5*q,2.75*q],[-1.5*q,2.75*q],[-1.35*q,2.7*q],[-1.35*q,2.7*q]],b:-.1*q}});
-  MO['bn'+e]={n:K.length,f:Int16Array.from(F),an,k:Object.fromEntries(K.map((k,i)=>[k,i])),b:J,par,b0:Q.b0}}
+  MO['bn'+e]={n:K.length,f:Int16Array.from(F),an,k:Object.fromEntries(K.map((k,i)=>[k,i])),b:J,par,b0:Q.b0,yol:{yur:2*AD.yur.S/AD.yur.D,kos:2*AD.kos.S/AD.kos.D}}}
  /* ata oturan insan: ayakta duruşun bacakları iki yana açılır, diz kırılır. Kaftan ve çizme kendi örgüsüdür, giysi ne olursa olsun ek yeri olmaz */
  const D=MO.i,n0=D.f.length,kn=n0/12/D.n,f=new Int16Array(n0+D.n*12*2);f.set(D.f);[[1.02,.42],[.86,.36]].forEach(([A,on],s)=>{const o0=n0+s*D.n*12,a0=D.an.dur[0]*D.n*12;for(let i=0;i<D.n*12;i++)f[o0+i]=D.f[a0+i];const yaz=(b,m)=>{for(let i=0;i<12;i++)f[o0+D.k[b]*12+i]=Math.max(-32767,Math.min(32767,Math.round(m[i]*8192)))},uz=(m,k)=>{m=m.slice();for(let i=3;i<6;i++)m[i]*=k;return m},git=(m,j)=>[0,1,2].map(i=>m[i]*j[0]+m[3+i]*j[1]+m[6+i]*j[2]+m[9+i]),H=mmat(D,D.an.dur[0],'hips');
   for(const[q,y]of[['l',1],['r',-1]]){const b=D.b,U=b['upperleg'+q],L=b['lowerleg'+q],F2=b['foot'+q],T=b['toes'+q],kol=(p,j,rx,rz,k)=>nd(uz(nd(I,p[0],p[1],p[2],rx,0,rz),k),-j[0],-j[1],-j[2]),u=kol(git(H,U),U,-on,y*A,1.42),l=kol(git(u,L),L,.1,y*.1,1.5),p=git(l,F2),a=kol(p,F2,-.12,0,1.08);yaz('upperleg'+q,u);yaz('lowerleg'+q,l);yaz('foot'+q,a);yaz('toes'+q,a)}});D.f=f;D.an.bin=[kn,1];D.an.bind=[kn+1,1]}
 /* savaştaki atın hareketi (atcan.js doldurur, çizim biter bitmez boşalır) */let AT9=null;
+/* bir metrede f ne kadar artsın ki ayak yerde kaymasın. s: çizim ölçeği */
+const atHiz=(dv,kos,s=1)=>2*PI/(MO[dv?'bndeve':'bnat'].yol[kos?'kos':'yur']*s);
 /* kaynağa göre kare seçimi */
 const bnKr=(D,f,w,Z,no,H,cok=0)=>{if(cok>.05&&D.an.cok)return D.an.cok[0]+Math.min(5,Math.floor(cok*5.99));if(w>.75)return mkar(D,'kos',f/PI/2);if(w>.1)return mkar(D,'yur',f/PI/2);const o=H.o||0,y=H.y||0,e=H.e||0;if(o>.95)return mkar(D,'cig',Z*.8+no);if(o>.09)return D.an.ot[0]+Math.min(4,Math.floor(o*5));if(Math.abs(y)>.25)return D.an[y>0?'sol':'sag'][0]+Math.min(2,Math.floor((Math.abs(y)-.25)*4));if(e>.3)return D.an.esn[0]+(e>.7?1:0);return mkar(D,'dur',Z*.16+no*.1)},
  bnUz=(x,y,z)=>{if(KAM.kutu)return 0;const p=BM===I?[x,y,z]:[BM[0]*x+BM[3]*y+BM[6]*z+BM[9],0,BM[2]*x+BM[5]*y+BM[8]*z+BM[11]];return Math.hypot(p[0]-KAM.E[0],p[2]-KAM.E[2])},
@@ -35,7 +42,7 @@ const bnKr=(D,f,w,Z,no,H,cok=0)=>{if(cok>.05&&D.an.cok)return D.an.cok[0]+Math.m
 /* boynun ve başın eski süs yerleriyle uyumlu eksenleri */
 const bnBoy=(D,t,kr,dv,by)=>nd(mcar(t,mmat(D,kr,'boyun')),0,dv?1.5:1.2+by,dv?.9:.46,dv?.3:.52),bnBas=(D,t,kr)=>nd(mcar(t,mmat(D,kr,'bas')),...D.b0);
 at2=function(x,y,z,ry,f,w,c0,tv=0){const c1=c0&0xffffff,ES=c1===0x7a6a58?1:c1===0x8a8078?2:c1===0x5a4a3c||c1===0x8a7a6a?1:0,ds=c0>>24,Z=KAM.Z,no=x*2+z,uz=bnUz(x,y,z),c=ES===2?0x8f8680:ES?kar2(c1,0x9a7a5e,.4):kar2(c1,0xb87444,c1<0x303030?.08:.12),ye=ES===2?0x4a4340:ES?koyu(c,.5):c1<0x303030?0x3a2c28:ds===2?0xf4ecdc:koyu(c,.36),H=chHal(Z,no,w),es=H.e||0,ot=H.o||0,kos=w>.75?1:0,s=ES===2?.92:ES?1.04:1.02,e=ES===2?'esek':ES?'katir':'at',D=MO['bn'+e],by=ES===2?-.24:ES?-.1:0,
- A9=e==='at'?AT9:null,/* savaşta atın o anki hareketi: ad klip, u yeri, l yana yatış */t=nd(BM,x,y+(kos?abs(sin(f*.5))*.2:abs(sin(f))*w*.05)+(A9?.y||0),z,0,ry,sin(f)*w*.02+(A9?.l||0),s),kr=A9?.ad?D.an[A9.ad][0]+Math.min(D.an[A9.ad][1]-1,Math.floor(kl(A9.u)*D.an[A9.ad][1])):bnKr(D,f,w,Z,no,H);
+ A9=e==='at'?AT9:null,/* savaşta atın o anki hareketi: ad klip, u yeri, l yana yatış */t=nd(BM,x,y+(A9?.y||0),z,0,ry,A9?.l||0,s),kr=A9?.ad?D.an[A9.ad][0]+Math.min(D.an[A9.ad][1]-1,Math.floor(kl(A9.u)*D.an[A9.ad][1])):bnKr(D,f,w,Z,no,H);
  bnMek(e,'govde',kr,t,c,uz);bnMek(e,'yele',kr,t,ye,uz);const m=mcar(t,mmat(D,kr,'govde')),nk=bnBoy(D,t,kr,0,by),b=bnBas(D,t,kr);
  if(!ES&&(ds||no%4<1.4)&&c1>0x303030)ek('kure',nd(b,0,.1,.315,-.4),.12,.36,.06,0xf6efe2,12);if(uz<48)hyYuz(b,.16,.12,.268,.86,ye,no,.12);if(es>.25)ek('kure',nd(b,0,-.24,.6),.2,.05+es*.12,.1,0x7a2f35,15);
  if(ES||tv<0)return nd(m,0,ES?by:0,0);
@@ -46,11 +53,11 @@ at2=function(x,y,z,ry,f,w,c0,tv=0){const c1=c0&0xffffff,ES=c1===0x7a6a58?1:c1===
  if(tv>2){for(let i=0;i<3;i++)ek('kure',nd(b,0,.2-i*.1,.34+i*.1,.75),.2-i*.02,.2,.07,G,7);ek('kure',nd(b,0,.26,.35),.1,.1,.07,tv>3?0x6ff0ff:0xe0143a,tv>3?6:16);ek('kure',sr(0,1.2,.78),.56,.5,.2,G,7);ek('kure',sr(0,1.22,.88),.14,.18,.08,tv>3?0x6ff0ff:0xe0143a,tv>3?6:16);
   if(tv>3){if(w>.2&&BM===I&&Math.random()<.4)pt(t[9]+rr(-.3,.3),t[10]+.1,t[11]+rr(-.5,.5),rr(-.4,.4),rr(.3,.9),rr(-.4,.4),rr(.4,.8),.09,0xffc94a,1,.5,0,1);parla(m,0,1.4,0,.9,0xffdf7a,.45)}}
  return m};
-deve2=function(x,y,z,ry,f,w,yk,s=1,cok=0){const Z=KAM.Z,no=x+z*2,uz=bnUz(x,y,z),q0=yk?.r&0xffffff,c=!q0||q0===0xffffff?0xbd8851:kar2(q0,0xc9965e,.35),k2=koyu(c,.93),ac=kar2(c,0xfff2d8,.38),tv=yk?.tv||0,H=chHal(Z,no,w),ot=cok>.5?0:H.o||0,bk=H.y||0,es=H.e||0,ks=w>.75?1.35:1,D=MO.bndeve,m=nd(BM,x,y+abs(sin(f))*w*.06-cok*1.02*s,z,0,ry,sin(f)*w*.03,s),kr=bnKr(D,f,w,Z,no,H,cok),nk=bnBoy(D,m,kr,1),b=bnBas(D,m,kr);
+deve2=function(x,y,z,ry,f,w,yk,s=1,cok=0){const Z=KAM.Z,no=x+z*2,uz=bnUz(x,y,z),q0=yk?.r&0xffffff,c=!q0||q0===0xffffff?0xbd8851:kar2(q0,0xc9965e,.35),k2=koyu(c,.93),ac=kar2(c,0xfff2d8,.38),tv=yk?.tv||0,H=chHal(Z,no,w),ot=cok>.5?0:H.o||0,bk=H.y||0,es=H.e||0,ks=w>.75?1.35:1,D=MO.bndeve;let m=nd(BM,x,y-cok*1.02*s,z,0,ry,0,s);const kr=bnKr(D,f,w,Z,no,H,cok),nk=bnBoy(D,m,kr,1),b=bnBas(D,m,kr);
  bnMek('deve','govde',kr,m,c,uz);bnMek('deve','yele',kr,m,koyu(c,.72),uz);if(es>.25)ek('kure',nd(b,0,-.21-es*.06,.6),.24,.06+es*.2,.12,0x7a2f35,15);if(uz<30)for(const q of[-1,1])ek('kure',nd(b,q*.19,.225,.32,.3,q*.4),.23,.13,.11,k2,12);if(uz<48)hyYuz(b,.17,.13,.296,.86,koyu(c,.55),no,.05);
  if(uz<40){ek('sil',nd(b,0,-.1,.34,1.5),.47,.045,.44,tv>1?ALTN:0xb8143a,tv>1?7:12);for(const q of[-1,1])ek('kap',nd(b,q*.29,-.08,.32,-.7),.035,.5,.045,tv>1?ALTN:0xb8143a,tv>1?7:12)}
- deveyuk(m,m,f,w,yk);if(!tv||BG[0]===1&&tv<3||uz>60)return;const o=yk.o;
- bnMek('deve','ortu',kr,m,o,uz);bnMek('deve','kenar',kr,m,tv>1?ALTN:0xe7c24f,uz);for(const q of[-1,1])for(let i=0;i<6;i++)puskul(m,q*.51,1.4,-.5+i*.15,tv>2?(i&1?0xffffff:0xe0143a):0xe7c24f,1.05);
+ const m0=m;if(cok<.05)m=mcar(m0,mmat(D,kr,'govde'));/* yük gövdeyle gider */deveyuk(m,m,f,w,yk);if(!tv||BG[0]===1&&tv<3||uz>60)return;const o=yk.o;
+ bnMek('deve','ortu',kr,m0,o,uz);bnMek('deve','kenar',kr,m0,tv>1?ALTN:0xe7c24f,uz);for(const q of[-1,1])for(let i=0;i<6;i++)puskul(m,q*.51,1.4,-.5+i*.15,tv>2?(i&1?0xffffff:0xe0143a):0xe7c24f,1.05);
  ek('sil',nd(nk,0,.42,0),.47,.1,.47,tv>1?ALTN:o,tv>1?7:12);for(let i=0;i<5;i++){const a=(i-2)*.5;puskul(nk,sin(a)*.24,.4,cos(a)*.24,tv>2?0xffffff:0xe0143a)}
  if(tv>1){const a=nd(b,0,.4,.16);ek('kure',a,.2,.12,.22,ALTN,7);ek('kure',nd(a,0,.02,.1),.1,.08,.08,tv>3?0x6ff0ff:0xe0143a,tv>3?6:16);for(let i=0;i<tv-1;i++)tuy(nd(a,0,.03,-.06,-.25-i*.1,0,(i-(tv-2)/2)*.45),[0xffffff,0xe0143a,0xffe7a0][i],.5)}
  if(tv>2){const T=nd(m,0,cok>.5?2.0:2.25,-.1);for(const a of[-1,1])for(const e of[-1,1]){ek('sil',nd(T,a*.56,0,e*.66),.07,1.3,.07,ALTN,7);ek('kure',nd(T,a*.56,1.36,e*.66),.13,.15,.13,tv>3?0xffd98a:ALTN,tv>3?6:7);ek('kap',nd(T,a*.57,1.28,e*.58,0,0,a*.03),.13,-1.1,.32,0xf4e9d0,12)}

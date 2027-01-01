@@ -3,12 +3,12 @@
 const ATSR={sah:1.35,zip:.95,urkL:.62,urkR:.62};
 function atYap(u,k,z=S.t){const a=u.ac9;if(a&&z-a.t0<a.s*(k==='sah'||k==='zip'?.35:.8))return 0;u.ac9={k,t0:z,s:ATSR[k]};return 1}
 /* dönüş hızı: kare süresinden bağımsız */
-function atDon(u){const d=S.t-(u.dt9??S.t),e=meyAci(u.ry-(u.dr9??u.ry));u.dt9=S.t;u.dr9=u.ry;if(d>0&&d<.2)u.dn9=lp(u.dn9||0,kl(e/d,-3.4,3.4),Math.min(1,d*7));return u.dn9||0}
+function atDon(u){const d=S.t-(u.dt9??S.t),e=meyAci(u.ry-(u.dr9??u.ry));u.dt9=S.t;u.dr9=u.ry;if(d>0&&d<.2)u.dn9=lp(u.dn9||0,kl(e/d,-3,3),Math.min(1,d*7));return u.dn9||0}
 function atHal(T,u){const d=atDon(u),Z=S.sev?KAM.Z:S.t,a=u.ac9,q=a?(Z-a.t0)/a.s:9,l=-d*.085*kl(u.w*1.3);if(q>=0&&q<1)return{ad:a.k,u:q,l:a.k==='zip'?0:l*.4,z:a.k==='zip'?q:null};
  if(u.w>.75)return{ad:Math.abs(d)>.55?d>0?'kosL':'kosR':'kos',u:((u.f/PI/2)%1+1)%1,l};if(u.w<.12&&!S.kur&&(S.t-Math.max(u.vt??-9,u.kt??-9,T.sn??-9)<3))return{ad:'esi',u:(Z*.85+u.no*.13)%1,l:0};return{ad:'',u:0,l}}
 /* binicinin yeri: at ne yaparsa eyerde kalır */
-{const _a=atli;atli=function(x,y,z,ry,f,w,o,c,tv=0){const A=AT9;if(!A||c==='deve')return _a(x,y,z,ry,f,w,o,c,tv);o=o||{};const sc=1.18,B=BM,g=A.ad==='sah'?.5*ys(0,.3,A.u)*(1-ys(.66,.95,A.u)):A.ad==='zip'?.34*ys(.15,.32,A.u)*(1-ys(.42,.6,A.u))-.3*ys(.58,.7,A.u)*(1-ys(.8,1,A.u)):A.ad?.startsWith('urk')?.16*sin(PI*A.u):0,h=A.ad==='zip'?.16*ys(.25,.4,A.u)*(1-ys(.6,.72,A.u)):0;
-  const m=at(x,y,z,ry,f,w,c,tv);AT9=null;if(!m)return _a(x,y,z,ry,f,w,o,c,tv);try{BM=m;insan(0,1.68-.44*sc+(o.klk||0)+h,-.04,0,{...o,s:sc,pw:w,w:0,f:0,binek:w>.75?3:2,eg:(o.eg||0)+w*.12+sin(f)*w*.07+g,ac2:o.ac2??(o.kal?.3:.2),kol2:o.kol2??-.75,dir2:o.dir2??-.7})}finally{BM=B}}}
+{const _a=atli;atli=function(x,y,z,ry,f,w,o,c,tv=0){if(c==='deve'||!YENI)return _a(x,y,z,ry,f,w,o,c,tv);const A=AT9||{};/* binici hep eyerle gider */o=o||{};const sc=1.18,B=BM,g=A.ad==='sah'?.5*ys(0,.3,A.u)*(1-ys(.66,.95,A.u)):A.ad==='zip'?.34*ys(.15,.32,A.u)*(1-ys(.42,.6,A.u))-.3*ys(.58,.7,A.u)*(1-ys(.8,1,A.u)):A.ad?.startsWith('urk')?.16*sin(PI*A.u):0,h=A.ad==='zip'?.16*ys(.25,.4,A.u)*(1-ys(.6,.72,A.u)):0;
+  const m=at(x,y,z,ry,f,w,c,tv);AT9=null;if(!m)return _a(x,y,z,ry,f,w,o,c,tv);try{BM=m;insan(0,1.68-.44*sc+(o.klk||0)+h,-.04,0,{...o,s:sc,pw:w,w:0,f:0,binek:w>.75?3:2,eg:(o.eg||0)+w*.12+(w>.75?Math.cos(f-.9)*.085:sin(2*f)*w*.03)+g,ac2:o.ac2??(o.kal?.3:.2),kol2:o.kol2??-.75,dir2:o.dir2??-.7})}finally{BM=B}}}
 const atYuk=q=>q==null?0:1.5*Math.max(0,1-((q-.47)/.27)**2);
 {const _k=meyKisi;meyKisi=function(T,u){if(!MEYT[u.t].m||u.dv||u.olu){return _k(T,u)}if(u.t!=='sen'&&!S.sev){atDon(u);return _k(T,u)}
   if(S.sev&&T.yan===S.sev.yan)atSev(T,u);AT9=atHal(T,u);AT9.y=atYuk(AT9.z)*.6;try{_k(T,u)}finally{AT9=null}}}

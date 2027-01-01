@@ -35,7 +35,7 @@ function oEs(q){const o=S.eh,n=o.on,p=q.p;let e=n.es.get(q.id)?.e;if(!e){const d
  const ol=!!p.o;if(ol&&!e.olu){e.olu=S.t||.01;e.dgt=1e9}else if(!ol&&e.olu){if(e.T)ehBirakT(e);e.olu=0}
  if(oDz(p.h).includes(NET.ben)||oNs(n.p)[q.id]&&(o.ben.dm.get(e.id)||0)>S.t){e.dm.set(o.ben.id,S.t+4)}
  /* bana verdiği zarar */const v=oSy(oNs(p.p)[NET.ben],0,1e9),B=S.T[0];if(v>e.pp){const g=(v-e.pp)/1000;e.pp=v;if(!B.olu&&B.kor<=S.t&&!ehKampta(o.ben)){e.dm.set(o.ben.id,S.t+18);o.ben.dm.set(e.id,S.t+18);B.sn=S.t;oHasar(B,g*B.tp9,e)}}else if(v<e.pp)e.pp=v;
- /* düştü ve deviren benim */const y=oDz(p.k),kn=oSy(y[0],0,1e9);if(kn>e.kn){e.kn=kn;if(y[1]===NET.ben){o.oy++;pop(`${e.ad} yere serildi`,'#9df0ab');ehGan(Math.round(oSy(y[2],0,1e5)),'onun üstünden')}}else if(kn<e.kn)e.kn=kn}
+ /* düştü ve deviren benim */const y=oDz(p.k),kn=oSy(y[0],0,1e9);if(kn>e.kn){e.kn=kn;if(y[1]===NET.ben){o.oy++;pop(`${e.ad} yere serildi`,'#9df0ab');ehGan(Math.round(oSy(y[2],0,1e5)),`${e.ad} düşürdü`,e)}}else if(kn<e.kn)e.kn=kn}
 /* bir takıma dışarıdan gelen zarar: askerlere dağıtılır */
 function oHasar(T,g,k){for(let i=0;i<60&&g>.5&&!T.olu;i++){const L=T.u.filter(u=>!u.olu);if(!L.length)break;const h=sec(L),v=Math.min(g,Math.max(6,T.tp9*.02));meyAl(T,h,v,{x:k?.x??T.x+rr(-3,3),z:k?.z??T.z+rr(-3,3)},1,k?.T||(k?{e9:k}:null));g-=v}}
 /* başka oyuncunun ordusunu yayınladığı gibi kur */

@@ -20,7 +20,8 @@ const ARMK=KMK+1,ARMT={
  han:{z:'#15807f',z2:'#1b9d97',k:'#0f3f66',a:'#f0bf55',r:'yildiz',ds:'cini',y:[ARMK+12,0,2]},
  nar:{z:'#7a1626',z2:'#a32a34',k:'#3a1a0c',a:'#e8925a',r:'deve',ds:'yaprak',y:[ARMK+12,1,2]},
  simurg:{z:'#5a1450',z2:'#8a1f6a',k:'#0e4a52',a:'#f0bf55',r:'deve',ds:'cini',y:[ARMK+9,1,2]},
- /* efsane: kızıl gecede altın alev */efs:{z:'#1a0508',z2:'#a3122a',k:'#4a0610',a:'#ffcf4a',r:'deve',ds:'gunes',y:[ARMK+14,0,1]},
+ /* efsane: kızıl gecede altın alev */efs:{z:'#1a0508',z2:'#a3122a',k:'#4a0610',a:'#ffcf4a',r:'deve',ds:'gunes',y:[ARMK+14,0,2]},
+ /* etkinlik dükkânı */etk:{z:'#16305e',z2:'#24508a',k:'#0a1630',a:'#e8f0ff',r:'yildiz',ds:'hilal',y:[ARMK+14,1,2]},
  dost:{z:'#2873b8',z2:'#1d5c9a',k:'#f0e8d4',a:'#f0bf55',r:'yildiz',y:[ARMK+1,0,2]},
  rakip:{z:'#ab2230',z2:'#8c1623',k:'#241519',a:'#f0bf55',r:'kilic',y:[ARMK+1,1,2]}};
 let ARMH=0;
@@ -35,7 +36,7 @@ function armaCiz(x,q){const A=q.a,W=370,H=430,el=(X,Y,r=6.5)=>{x.beginPath();x.m
  else if(q.r==='yildiz'){x.fillStyle='#1f5f9e';for(let i=0;i<2;i++){x.rotate(.7854);x.fillRect(-45,-45,90,90)}x.fillStyle=A;x.beginPath();for(let i=0;i<16;i++){const a=i*.3927,r=i&1?16:42;x.lineTo(Math.sin(a)*r,-Math.cos(a)*r)}x.fill()}
  else for(const s of[-1,1]){x.save();x.scale(s,1);x.rotate(.72);x.beginPath();x.moveTo(-7,30);x.quadraticCurveTo(-13,-26,12,-70);x.quadraticCurveTo(12,-22,7,30);x.fill();x.fillRect(-19,30,38,8);x.fillRect(-4.500,38,9,23);x.beginPath();x.arc(0,64,7,0,7);x.fill();x.restore()}
  x.restore();/* etekte üç küçük çiçek */x.fillStyle=A;for(const X of[115,185,255]){el(X,342,15);x.fillStyle=q.k;el(X,342,7);x.fillStyle=A}}
-function armaKur(){ARMH=1;const N=KMN,yap=(L,k)=>{const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=c.height=N;L.forEach((q,i)=>{const b=N/L.length;x.save();x.beginPath();x.rect(0,i*b,N,b);x.clip();x.setTransform(N/370,0,0,b/430,0,i*b);armaCiz(x,q);x.restore()});const d=x.getImageData(0,0,N,N).data;/* altın iplik: parlasın diye işaretle */for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-240)+Math.abs(d[i+1]-191)+Math.abs(d[i+2]-85)<46)d[i+3]=184;kumYaz(k,new Uint8Array(d.buffer))};yap([ARMT.ben],ARMK);yap([ARMT.dost,ARMT.rakip],ARMK+1);yap([ARMT.halep],ARMK+2);yap([ARMT.bagdat],ARMK+3);yap([ARMT.tebriz],ARMK+4);yap([ARMT.isfahan],ARMK+5);yap([ARMT.semerkant],ARMK+6);yap([ARMT.kasgar],ARMK+7);yap([ARMT.gece,ARMT.kor],ARMK+8);yap([ARMT.turna,ARMT.simurg],ARMK+9);yap([ARMT.alp,ARMT.hakan],ARMK+10);yap([ARMT.ayaz,ARMT.lale],ARMK+11);yap([ARMT.han,ARMT.nar],ARMK+12);yap([ARMT.efs],ARMK+14)}
+function armaKur(){ARMH=1;const N=KMN,yap=(L,k)=>{const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=c.height=N;L.forEach((q,i)=>{const b=N/L.length;x.save();x.beginPath();x.rect(0,i*b,N,b);x.clip();x.setTransform(N/370,0,0,b/430,0,i*b);armaCiz(x,q);x.restore()});const d=x.getImageData(0,0,N,N).data;/* altın iplik: parlasın diye işaretle */for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-240)+Math.abs(d[i+1]-191)+Math.abs(d[i+2]-85)<46)d[i+3]=184;kumYaz(k,new Uint8Array(d.buffer))};yap([ARMT.ben],ARMK);yap([ARMT.dost,ARMT.rakip],ARMK+1);yap([ARMT.halep],ARMK+2);yap([ARMT.bagdat],ARMK+3);yap([ARMT.tebriz],ARMK+4);yap([ARMT.isfahan],ARMK+5);yap([ARMT.semerkant],ARMK+6);yap([ARMT.kasgar],ARMK+7);yap([ARMT.gece,ARMT.kor],ARMK+8);yap([ARMT.turna,ARMT.simurg],ARMK+9);yap([ARMT.alp,ARMT.hakan],ARMK+10);yap([ARMT.ayaz,ARMT.lale],ARMK+11);yap([ARMT.han,ARMT.nar],ARMK+12);yap([ARMT.efs,ARMT.etk],ARMK+14)}
 /* bir desenin i. şeridi, toplam n şerit */
 const armaR=(t,i=0,n=1)=>{if(!ARMH)armaKur();const[k,a,b]=ARMT[t].y;return k<<16|(a*n+i)<<8|b*n};
 /* sancak: çapraz direkten sarkan, rüzgârda dalgalanan işlemeli bez */
