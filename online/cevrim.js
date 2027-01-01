@@ -30,7 +30,7 @@ function oListe(l){const o=S.eh,V=new Set;for(const q of oDz(l).slice(0,120)){if
  for(const e of o.E)if(e.npc&&!V.has(e.id)&&!e.olu){if(e.T)ehBirakT(e);e.gt9=1;e.olu=-9;if(o.rs===e){o.rs=null;pop(`${e.ad} çekip gitti`,'#ffb09a')}}}
 /* ---------- başka oyuncular ---------- */
 function oEs(q){const o=S.eh,n=o.on,p=q.p;let e=n.es.get(q.id)?.e;if(!e){const dl=new Set(o.E.map(e=>e.yan));let y=2;while(dl.has(y)&&y<EHMX+2)y++;e={id:ehNo()+1e4,yan:y,uzk:1,pr:q.id,ad:oAd(p.m),x:oSy(p.x,-EHR,EHR),z:oSy(p.z,-EHR,EHR),ry:0,can:1,sv:1,gm:0,dm:new Map,kr:0,rk:EHRK[y%EHRK.length],gor:{}};o.E.push(e);n.es.set(q.id,{id:q.id,e,p,at:0});/* ilk görüşte eski sayılar olay sayılmaz */e.pp=oSy(oNs(p.p)[NET.ben],0,1e9);e.kn=oSy(oDz(p.k)[0],0,1e9);pop(`${e.ad} haritaya geldi`,'#9adcff')}
- const k=n.es.get(q.id);k.p=p;if(k.at===q.at)return;k.at=q.at;e.ad=oAd(p.m);e.hx=oSy(p.x,-EHR,EHR);e.hz9=oSy(p.z,-EHR,EHR);e.hr=oSy(p.r,-9,9);e.hv=oSy(p.v,0,14);e.ha=S.t;e.gm=Math.round(oSy(p.gm,0,1e6));e.ev9=Math.round(oSy(p.ev,0,1e7));e.can=oSy(p.f,0,1000)/1000;e.kor=!!p.g;
+ const k=n.es.get(q.id);k.p=p;if(k.at===q.at)return;k.at=q.at;e.ad=oAd(p.m);e.hx=oSy(p.x,-EHR,EHR);e.hz9=oSy(p.z,-EHR,EHR);e.hr=oSy(p.r,-9,9);e.hv=oSy(p.v,0,14);e.ha=S.t;e.gm=Math.round(oSy(p.gm,0,1e6));e.ev9=Math.round(oSy(p.ev,0,1e7));e.can=oSy(p.f,0,1000)/1000;e.kor=!!p.g;/* ordusunu kampta değiştirdiyse yeniden kurulur */{const a=JSON.stringify(p.a);if(e.a9&&e.a9!==a&&e.T&&!e.olu)ehBirakT(e);e.a9=a}
  if(Math.hypot(e.hx-e.x,e.hz9-e.z)>22||!e.T){e.x=e.hx;e.z=e.hz9;if(e.T){e.T.x=e.x;e.T.z=e.z;meyYerles(e.T)}}
  const ol=!!p.o;if(ol&&!e.olu){e.olu=S.t||.01;e.dgt=1e9}else if(!ol&&e.olu){if(e.T)ehBirakT(e);e.olu=0}
  if(oDz(p.h).includes(NET.ben)||oNs(n.p)[q.id]&&(o.ben.dm.get(e.id)||0)>S.t){e.dm.set(o.ben.id,S.t+4)}
