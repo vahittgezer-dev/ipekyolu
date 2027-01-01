@@ -1,14 +1,21 @@
 /* 3101G, kullanıcının isteği: 1) Hücum'a basmadan oyuncunun takımı kimseye vurmaz (her savaşta). 2) Düşman uzaktan görür, peşe takılır, arada hızlanır. 3) Kampta toparlanmak vakit alır */
 /* ---------- savaşı oyuncu başlatır: T.svs ---------- */
 const svSus=T=>T.ben&&!S.oto&&!T.svs,
- svBul=T=>{const H=T.hedef;if(H&&meyVar(H)&&meyDus(H,T)&&H.kor<=S.t&&Math.hypot(H.x-T.x,H.z-T.z)<34)return H;let m=34,r=null;for(const q of S.T)if(meyDus(q,T)&&meyVar(q)&&q.kor<=S.t){const d=Math.hypot(q.x-T.x,q.z-T.z);if(d<m){m=d;r=q}}return r};
+ /* 3101L: hedef, dokunulan düşmandır. Dokunulmadıysa önündeki yakın düşman seçilir; başka oyuncunun dövüştüğü ya da bize vuran öne geçer */
+ svPu=(T,q)=>{const x=q.x-T.x,z=q.z-T.z,d=Math.hypot(x,z)||.1;let p=d+(1-(x*sin(T.ry)+z*cos(T.ry))/d)*7-(q===T.hedef?2:0)-(S.t-(T.sal.get(q)??-99)<3?4:0);if(d<28)for(const[a,t]of q.sal)if(a!==T&&a.e9&&!a.e9.npc&&S.t-t<3&&!meyDus(a,T)){p-=9;break}return p},
+ svOl=(T,q,R)=>q&&S.T.includes(q)&&meyVar(q)&&meyDus(q,T)&&q.kor<=S.t&&Math.hypot(q.x-T.x,q.z-T.z)<R,
+ svBul=T=>{if(svOl(T,T.hdS,34))return T.hdS;T.hdS=null;let m=1e9,r=null;for(const q of S.T)if(svOl(T,q,34)){const d=svPu(T,q);if(d<m){m=d;r=q}}return r};
 function svBasla(T,g){if(T.olu||S.bit||S.kur)return 0;const en=svBul(T);if(!en)return 0;T.svs=S.t||.01;T.svH=en;T.hedef=en;T.svB=0;for(const u of T.u)u.ds=0;if(!meyHcm(T,en)&&g){hcGor(T,'h');ses('nara');ses('davul')}return 1}
 EY.mhc=()=>{const T=S?.T?.[0];if(!T||S.bit||kilit||S.kur)return;if(T.svs||T.hcm){T.svs=T.hcm=0;for(const u of T.u)u.h=null;return hcGor(T,'g')}if(!svBasla(T,1)){ses('tik');pop('Yakında düşman yok','#ffe2a0')}};
 /* ok yağmuru ve güçlü ok da saldırıdır: savaşı açar */
 {const _g=meyGuc9;meyGuc9=function(T,k,n){const r=_g(T,k,n);if(r&&T.ben&&!T.svs&&(k==='ger'||k==='yag'))svBasla(T,1);return r}}
 /* hedef düşünce ya da uzaklaşınca savaş kapanır. Bize vuran varsa açık kalır */
 function svBak(T,dt){if(S.oto){T.svs=S.t||.01;return}if(!T.svs)return;if(T.olu){T.svs=0;return}const H=T.svH,y=q=>Math.hypot(q.x-T.x,q.z-T.z);let v=H&&meyVar(H)&&meyDus(H,T)&&y(H)<38;if(!v){const q=S.T.filter(q=>meyVar(q)&&meyDus(q,T)&&y(q)<28&&(q.hedef===T||S.t-(q.sal.get(T)??-99)<5||S.t-(T.sal.get(q)??-99)<5)).sort((a,b)=>y(a)-y(b))[0];if(q){T.svH=T.hedef=q;v=1;if(y(q)<18)meyHcm(T,q)}}T.svB=v?0:(T.svB||0)+dt;if(T.svB>1)T.svs=T.hcm=0}
-{const _t=meyTakim;meyTakim=function(T,dt){_t(T,dt);if(T.ben)svBak(T,dt)}}
+{const _t=meyTakim;meyTakim=function(T,dt){_t(T,dt);if(T.ben){svBak(T,dt);svHd(T)}}}
+/* savaş kapalıyken işaret hep Hücum'un gideceği düşmanda durur. Savaşırken başka düşmana yürürsen hedef ona geçer */
+function svHd(T){if(S.oto||S.il===1||T.olu||S.bit||S.kur||S.hdT>S.t&&S.hdT-S.t<1)return;S.hdT=S.t+.2;if(!T.svs){const q=svBul(T);if(q)T.hedef=q;return}
+ const H=T.svH;let q=svOl(T,T.hdS,34)?T.hdS:null;if(!q&&T.hz>2&&H){const y=q=>Math.hypot(q.x-T.x,q.z-T.z),b=q=>((q.x-T.x)*sin(T.ry)+(q.z-T.z)*cos(T.ry))/(y(q)||.1);q=svBul(T);if(q&&!(b(q)>.75&&y(q)<20&&(y(H)>y(q)+5||b(H)<0)))q=null}
+ if(q&&q!==H){T.svH=T.hedef=q;if(T.hcm)T.hcH=q;for(const u of T.u){u.ds=0;u.h=null}}}
 /* düğme: düşman menzildeyken parlar */
 {const _c=meyHcCiz;meyHcCiz=function(){_c();const T=S?.T?.[0],e=$('mhc');if(!e||!T)return;if(!(S.svD>S.t)||S.svD-S.t>1){S.svD=S.t+.25;e.toggleAttribute('data-hz',!T.svs&&!T.olu&&!S.bit&&!!svBul(T));if(!T.svs&&!S.svU&&S.t-(T.sn??-9)<1&&!T.olu){S.svU=1;pop(`Saldırıya uğradın! Karşılık vermek için ${matchMedia('(pointer:coarse)').matches?'':'Boşluk ya da '}Hücum’a bas`,'#ffb09a')}}}}
 /* ---------- düşman peşe takılır ---------- */
