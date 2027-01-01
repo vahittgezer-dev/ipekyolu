@@ -62,16 +62,16 @@ const uglDus=(t,n)=>{const o=uglG().ol;o[t]=Math.max(0,(o[t]||0)-n)};
 const uglOlur=()=>meyOlur()&&!kilit&&!kartC&&!MNU&&!S&&!KVS&&!AKM&&!G.kyn.akn?.r&&!ILC&&!(G.i10&&G.i10<9)&&!YR.yap&&!YR.sur&&!YR.ge&&!biniyor()&&!HI&&$('panel').hidden,
  uglEv=k=>{const p=kynP(),q=k==='cavus'?p.parca.find(q=>q.t==='talim8'&&q.yp==null)||p.parca.find(q=>q.t==='kisla8'&&q.yp==null):null;return q?[q.x+sin(q.r)*4.6,q.z+cos(q.r)*4.6]:[KYDP[0]-2.9+UGLSR.indexOf(k)*1.5,KYDP[1]+4.6]};
 function uglCik(k){const e=uglEv(k),T=UGLK[k];let x=e[0],z=e[1];const d=Math.hypot(x-P.x,z-P.z);/* uzaktaysa yarı yoldan görünür, çok bekletmez */if(d>19){x=P.x+(x-P.x)/d*19;z=P.z+(z-P.z)/d*19}else if(d<5){x=P.x+10;z=P.z+6}
- const g={id:'us_'+k,k,x,z,r:0,f:0,w:0,no:40+UGLSR.indexOf(k),hl:'git',yol:[],ev:e,o:{...T.o},gr:T.gr,hz:3.1,t0:KAM.Z,yt:-9};for(let i=0;i<4;i++)khItis(g,.4);UGLA.push(g);UGLT9.g=g;UGLB=0}
+ const g={id:'us_'+k,k,x,z,r:0,f:0,w:0,no:40+UGLSR.indexOf(k),hl:'git',yol:[],ev:e,o:{...T.o},gr:T.gr,hz:2.3,t0:KAM.Z,yt:-9};for(let i=0;i<4;i++)khItis(g,.4);UGLA.push(g);UGLT9.g=g;UGLB=0}
 function uglSoyle(g){const e=UGLD??=(()=>{const e=document.createElement('div');e.id='usb9';$('balk').append(e);return e})();const p=g&&!kilit?izdus(g.x,yk(g.x,g.z)+2.35,g.z):null;if(!p||!p[2]){e.hidden=true;return}e.hidden=false;const t='Bir bakar mısın?';if(e.textContent!==t)e.textContent=t;const b=e.offsetWidth/2+8;e.style.transform=`translate(${kl(p[0],b,cv.clientWidth-b)|0}px,${kl(p[1],130,cv.clientHeight*.7)|0}px) translate(-50%,-100%)`}
 async function uglSor(g){const u=UGLT9;u.sor=1;g.w=0;g.yol=[];g.hl='dur';JOY.x=JOY.y=0;P.w=0;P.ry=Math.atan2(g.x-P.x,g.z-P.z);g.r=Math.atan2(P.x-g.x,P.z-g.z);const kn=KN={id:g.id,ad:UGLK[g.k].ad,nx:g.x,nz:g.z,ry:g.r,r:3,koy9:1};ses('tik');let y=0;
  try{y=uglVar(g.k)?await UGLS[g.k](UGLK[g.k].ad):1}finally{if(KN===kn)KN=null;if(!y){uglG().sn[g.k]=asAn()+UGLBK;kaydet()}g.is9=y===1;uglDon(g);u.sor=0;u.g=null;u.bk=KAM.Z+.8;hud()}}
 function uglDon(g){g.hl='git';g.don=1;g.hz=g.is9?2.7:1.9;g.t0=KAM.Z;g.yol=khYol(g.x,g.z,g.ev[0],g.ev[1])}
 function uglAdim(dt){const Z=KAM.Z;if(!UGLT9)UGLT9={bk:Z+2.2,l:[...UGLSR],g:null};const u=UGLT9,ol=uglOlur();
- if(!u.g&&!u.sor&&ol&&Z>u.bk&&u.l.length){u.bk=Z+.6;while(u.l.length){const k=u.l[0];if(k==='cavus'&&uglBek('sil').length&&(uglG().sn.cavus||0)<asAn()&&!UGLA.some(g=>g.k==='cavus'))break;u.l.shift();if(uglVar(k)){uglCik(k);break}}}
+ if(!u.g&&!u.sor&&ol&&Z>u.bk&&u.l.length&&asAn()-(uglG().sn9||0)>skUsta()){u.bk=Z+.6;while(u.l.length){const k=u.l[0];if(k==='cavus'&&uglBek('sil').length&&(uglG().sn.cavus||0)<asAn()&&!UGLA.some(g=>g.k==='cavus'))break;u.l.shift();if(uglVar(k)){uglG().sn9=asAn();uglCik(k);break}}}
  for(const g of UGLA.slice()){if(g===u.g&&!u.sor){const d=Math.hypot(P.x-g.x,P.z-g.z);if(!ol){g.w=0;g.t0+=dt;continue}
    if(d<2.3){g.w=0;khDon(g,Math.atan2(P.x-g.x,P.z-g.z),dt);if(Math.hypot(JOY.x,JOY.y)<.1&&P.w<.12){if((UGLB+=dt)>.35)void uglSor(g)}else UGLB=0}
-   else{UGLB=0;if(Z-g.yt>.7){g.yt=Z;g.yol=d<9?[[P.x,P.z]]:khYol(g.x,g.z,P.x,P.z)}g.hz=d>7?4.2:3.1;khAdim(g,dt)}
+   else{UGLB=0;if(Z-g.yt>.7){g.yt=Z;g.yol=d<9?[[P.x,P.z]]:khYol(g.x,g.z,P.x,P.z)}g.hz=2.3;khAdim(g,dt)}
    /* oyuncu kaçıyorsa bırakır */if(Z-g.t0>45){u.g=null;u.bk=Z+1;uglDon(g)}continue}
   if(!g.don)continue;if(g.hl==='git'){if(khAdim(g,dt)||Z-g.t0>40){g.w=0;if(g.is9){g.hl='is';g.ne=g.k==='cavus'?'bak':'cek';g.bt=Z+UGLYP/1e3}else UGLA.splice(UGLA.indexOf(g),1)}}else if(Z>g.bt&&Math.hypot(P.x-g.x,P.z-g.z)>5)UGLA.splice(UGLA.indexOf(g),1)}
  for(const g of UGLA){const dx=P.x-g.x,dz=P.z-g.z,d=Math.hypot(dx,dz);if(d<.8&&d>.01){P.x=g.x+dx/d*.8;P.z=g.z+dz/d*.8}}uglSoyle(u.g&&!u.sor?u.g:null)}

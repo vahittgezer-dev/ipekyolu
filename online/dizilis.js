@@ -58,9 +58,9 @@ const dzOn=u=>{if(!S.kur||!DZS||u.t===DZS)return 0;const L=S.T[0].u.filter(q=>q.
 /* ---------- bakış: ordu, kartların bıraktığı boşluğa sığar ---------- */
 function dzKam(b){const W=innerWidth,H=innerHeight,r=document.querySelector('#mey .dza,#mey .mkr')?.getBoundingClientRect(),yan=W>H*1.05,x1=yan&&r?r.left:W,y0=yan?20:92,y1=yan||!r?H-12:Math.max(y0+90,r.top-6),tv=KAM.yz,th=tv*W/H,L=DZS?S.T[0].u.filter(u=>u.t===DZS):S.T[0].u;
  let a0=99,a1=-99,b0=99,b1=-99,m=0;for(const u of L){a0=Math.min(a0,u.ox);a1=Math.max(a1,u.ox);b0=Math.min(b0,u.oz);b1=Math.max(b1,u.oz);if(MEYT[u.t].m||u.k>1)m=1}if(!L.length)a0=a1=b0=b1=0;
- const[cx,cz]=meyDon(b,(a0+a1)/2,(b0+b1)/2),gn=Math.max(a1-a0+(m?3.6:2.6),DZS?8.5:0),el=DZS?.4:.42,yk9=(m?3.4:2.4)*cos(el)+(b1-b0)*sin(el)+(DZS?.4:1.8),nx=x1/W,ny=(y1-y0)/H,D=Math.max(gn/2/(th*nx)+(b1-b0)/2,yk9/2/(tv*ny)+(b1-b0)/2,6)*(yan?1.5:1.04),a=b.ry+.3+sin(KAM.Z*.3)*.08+P.az,
+ const[cx,cz]=meyDon(b,(a0+a1)/2,(b0+b1)/2),gn=Math.max(a1-a0+(m?3.6:2.6),DZS?8.5:0),el=DZS?.4:.42,yk9=(m?3.4:2.4)*cos(el)+(b1-b0)*sin(el)+(DZS?.4:1.8),nx=x1/W,ny=(y1-y0)/H,D=Math.max(gn/2/(th*nx)+(b1-b0)/2,yk9/2/(tv*ny)+(b1-b0)/2,6)*(yan?S.il||!document.querySelector('#mey .odw')?1.5:2.05:1.04),a=b.ry+.3+sin(KAM.Z*.3)*.08+P.az,
   C=[cx,meyY(cx,cz)+(m?1.5:1.05),cz],d=[sin(a)*cos(el),sin(el),cos(a)*cos(el)],E=C.map((v,i)=>v+d[i]*D);
- /* ortası boşluğun ortasına gelsin */const sy=1-(y0+y1)/H,sx=x1/W-1,p=el+Math.atan(sy*tv),q=a+PI+Math.atan(sx*th);return[E,[E[0]+sin(q)*cos(p)*D,E[1]-sin(p)*D,E[2]+cos(q)*cos(p)*D]]}
+ /* ortası boşluğun ortasına gelsin */const sy=1-(y0+y1)/H,sx=(x1/W-1)*(yan&&document.querySelector('#mey .odw')?.86:1),p=el+Math.atan(sy*tv),q=a+PI+Math.atan(sx*th);return[E,[E[0]+sin(q)*cos(p)*D,E[1]-sin(p)*D,E[2]+cos(q)*cos(p)*D]]}
 /* ---------- yürüme halkası yalnız sağ alt köşede ---------- */
 function joyAl(x,y){const W=innerWidth,H=innerHeight;if(mod==='meydan'&&S?.kur)return false;if(W>H)return x>W*.6&&y>H*.42;return y>H*.77&&x>W*.46||y>H*.68&&x>W*.62}
 /* halka köşeden taşmaz */

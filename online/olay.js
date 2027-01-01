@@ -26,8 +26,8 @@ async function olOyna(q,kim){if(q.kur)q={...q,...q.kur()};const t=olT(),ad=olAd(
  const ek2=olEtki(e);ses(iyi?'altin':'kotu');if(kim)jest(iyi?'gul':'dus');await kart(ad(q.ad),(ad(l)+ek2).trim(),[[iyi?'Güzel':'Neyse']],fxSon(e));xpKat(iyi?18:8);hud();kaydet();return true}
 /* ---------- yolda ---------- */
 function olAdim(dt){if(GR||rhVar()||kilit||mod!=='harita'||!G.ist.sefer||KM)return;const t=olT();t.y+=dt/GUNS;if(t.y<t.h||(H.git&&H.yol&&H.yol.length-H.i<3))return;
- if(G.grup.some(g=>(g.t==='eskiya'||g.t==='ordu')&&Math.hypot(g.x-G.x,g.z-G.z)<9)||H.gec>0||H.hedef?.g)return;
- const kamp=H.kamp&&!H.git,q=olSec(YOLO.filter(q=>!!q.kamp===!!kamp));if(!q){t.h=t.y+.4;return}t.y=0;t.h=rr(1.15,2.3);olYol(q)}
+ if(G.grup.some(g=>(g.t==='eskiya'||g.t==='ordu')&&Math.hypot(g.x-G.x,g.z-G.z)<9)||H.gec>0||H.hedef?.g||skSus())return;
+ const kamp=H.kamp&&!H.git,q=olSec(YOLO.filter(q=>!!q.kamp===!!kamp));if(!q){t.h=t.y+.4;return}t.y=0;t.h=skOlay();olYol(q)}
 async function olYol(q){H.gec=4;OLK={q,x:G.x+sin(P.ry+.7)*1.5,z:G.z+cos(P.ry+.7)*1.5,s:KAM.Z};try{await olOyna(q)}finally{OLK=null;H.gec=3}}
 {const _h=haritaAdim;haritaAdim=function(dt){_h(dt);if(!kilit&&mod==='harita'&&$('panel').hidden&&(H.git&&H.yol||H.kamp))olAdim(dt*H.hiz)}}
 /* kartın yanında, yolda görünenler */

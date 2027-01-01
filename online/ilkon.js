@@ -81,7 +81,7 @@ function ilHed(a){const K=G.kyn,p=kynP(),i=G.i10h;if(i===0){const t=!kyVeri(p).t
  if(i===1){if(K.kv.length)return a||{t:'Kervan yolda, varınca malını sat'};return kynGiden().length?{t:'Kervanı yükle, uzak bir şehre yolla',b:'kynk'}:{t:`${kynE(SEH[K.s].ad,1)}n mal al, kervana yükle`,b:'harta'}}
  const e=ilEks();return e?{t:`Askerlere ${kynMAd(...e)} lazım, ${kynNerde(e[0])}`,b:SEH[K.s].u[e[0]]?'harta':''}:{t:'Balta düğmesine dokun, askerlerine silah yap'}}
 {const _k=kynAk;kynAk=function(){const a=_k(),K=G?.kyn;if(!K||SHD||!G.i10||G.i10>8||kynIc())return a;
- if(mod==='sehir'&&G.sehir===K.s&&G.i10===3&&K.sat>0&&G.as.length<3&&G.altin>=50&&a?.id==='kapi'&&!RZA)return{t:G.as.length<2?'Asker meydanına git, asker al':'Kazandığın parayla asker al, asker meydanına git',id:'kisla'};
+ if(mod==='sehir'&&G.sehir===K.s&&G.i10===3&&K.sat>0&&G.as.length<2&&G.altin>=50&&a?.id==='kapi'&&!RZA)return{t:'Kazandığın parayla bir asker al, asker meydanına git',id:'kisla'};
  if(!kynBu())return a;if(K.kv.some(k=>k.es||k.yer)||K.bk!=null&&/istediği tamam|kuyunun başında bekliyor/.test(a?.t||''))return a;
  if(G.i10===4)return{t:'Köprü Haydar’da. Görevler düğmesine dokun'};if(G.i10===6)return ilBit(G.i10h)?a:ilHed(a);return a}}
 {const _s=sat9;sat9=function(...a){_s(...a);if(G?.i10&&G.kyn&&(mod!=='sehir'||G.sehir!==G.kyn.s))G.i10k=1}}
