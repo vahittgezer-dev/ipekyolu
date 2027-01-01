@@ -218,3 +218,7 @@
 .edl .mfb{margin-bottom:0}.edl .mfc{margin-bottom:16px}
 
 #myh{display:none!important}
+
+/* bilgisayarda savaş tuşları */
+.pc #mey button{position:relative}.pc #mey #mcx,.pc #mey #ehm{position:absolute}.pc #mey [data-t]::after{position:absolute;z-index:4;margin:0;min-width:20px;padding:0 5px;box-sizing:border-box;font-size:12px;line-height:19px;text-align:center}
+.pc #mey .mgu [data-t]::after{left:6px;top:6px}.pc #mey .mse [data-t]::after{left:-5px;top:-9px}.pc #mey #ehm[data-t]::after,.pc #mey #mcx[data-t]::after{right:-6px;bottom:-8px}.pc #mey #ehb [data-t]::after{display:none}

@@ -29,7 +29,7 @@ EY.ilgec=()=>{if(kilit||S?.il!==1||S.bit)return;S.bit=1;ses('tik');ilKoy()};
    if(b.hcm)I9.huc9=1;
    /* sırayla öğretir: bir düğme parlar, basılana kadar (en çok 14 saniye) bekler, sonra ötekine geçer. Önceden basılmış olan atlanır */
    if((I9.yak||m<42.5||T9>10)&&k){const q=ILAD[I9.no??=0];if(I9.ac){if(I9[q+'9']||T9-I9.ac>14){I9.ac=0;I9.no++;I9.sn=T9;ilPar('');const e=$('ilk');if(e)e.className='';s.isn=0}}
-    else if(q){if(I9[q+'9'])I9.no++;else if((q==='hiz'?!I9.yak||T9-I9.yak>3:I9.yak&&T9-I9.yak>3&&T9-(I9.sn||0)>1.6&&m<24)){I9.ac=T9;ilPar(q);ilSoz(q,40,ILS[q][2])}}
+    else if(q){if(I9[q+'9'])I9.no++;else if((q==='hiz'?!I9.yak||T9-I9.yak>3:I9.yak&&T9-I9.yak>3&&T9-(I9.sn||0)>1.6&&m<24)){I9.ac=T9;ilPar(q);ilSoz(q,40,pcY(ILS[q][2]))}}
     else if(!I9.ok&&T9-I9.sn>1.8){I9.ok=T9;ilPar('ok');ilSoz('ok',5.5,ILS.ok[2])}
     else if(I9.ok&&!I9.top&&T9-I9.ok>7){I9.top=T9;ilPar('');ilSoz('top',4.5,ILS.top[2])}
     else if(I9.top&&!I9.yari&&k<=n.length/2&&T9-I9.top>5){I9.yari=1;ilSoz('yari',3.5)}}
