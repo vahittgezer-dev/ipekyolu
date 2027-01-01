@@ -11,6 +11,11 @@ async function mkSor(o){const mx=Math.max(0,Math.floor(o.mx)),s=MKS={...o,mx,n:k
  const c=await p;MKS=null;const E=(o.ek||[]).length;return c===0?{n:s.n}:c>0&&c<=E?{e:c-1}:null}
 EY.mkg=d=>{const s=MKS;if(!s)return;s.n=d==='h'?s.mx:s.n+ +d;ses('tik');mkYaz()};
 const mkYet=(f,t=G.altin)=>{/* para kaç taneye yeter */let n=Math.floor(t/Math.max(.01,f));while(n>0&&Math.ceil(n*f)>t)n--;return Math.max(0,n)};
+/* 3101V: tezgâhta duran ekmek. Hepsi tek seferde alınır, bitince gerçek saatle dolar. k: fırın ya da han, mx: dolu hali */
+const MKFR={bol:150,idare:100,kit:50,ac:0},MKHN=60,MKDL=120,/* boşken dolması, dakika */
+ mkDur=(k,mx)=>{const O=G.ekst??={},q=O[k]??={n:mx,t:Date.now()},d=Math.max(0,Date.now()-q.t)/6e4;q.t=Date.now();q.n=Math.min(mx,q.n+d*mx/MKDL);return Math.floor(q.n+1e-6)},
+ mkDus9=(k,n)=>{G.ekst[k].n=Math.max(0,G.ekst[k].n-n)},
+ /* yarısı dolana kadar geçecek süre */mkDol=(k,mx)=>{const d=Math.ceil(Math.max(0,mx/2-G.ekst[k].n)/mx*MKDL);return d<1?'':d<60?`${d} dakika`:`${Math.round(d/60)} saat`};
 /* köye erzak bırakma: yolda lazım olan 1 erzak dışında hepsi bırakılabilir */
 const mkBirak=async p=>{const mx=Math.min(Math.floor(G.erzak),Math.floor(erzMax(p)-p.erzak)),r=await mkSor({bas:'Köye erzak bırak',soz:`Sende ${Math.floor(G.erzak)} erzak var. Köyde ${Math.floor(p.erzak)} ekmek var, ambar ${Math.floor(erzMax(p))} alır.`,ad:'erzak',mx,v:Math.min(10,mx),yok:G.erzak<1?'Erzağın yok':'Ambar dolu',dug:n=>`${n} erzak bırak`,alt:n=>`Sende ${Math.floor(G.erzak)-n} kalır`});if(r?.n){G.erzak-=r.n;p.erzak+=r.n;ses('vur');pop(`Köye ${r.n} erzak bırakıldı`,'#9df0ab');hud();kaydet()}};
 EY.kkerz=async()=>{if(kartC)return;await mkBirak(kynP());if(KKR)kkCiz()};

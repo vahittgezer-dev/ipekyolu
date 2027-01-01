@@ -26,7 +26,7 @@ function msHp(r){const D=r.df||[],st=D.reduce((a,q)=>a+(q.t>0&&!q.y?q.t:0),0),an
  if(ml>=1)M.push(k('mal','Malın sana maliyeti','',ml));for(const q of r.yi?.L||[])M.push(k(q[0],'Yolda yenen '+q[1],q[0]==='ekmek'?'tanesi 1 altından':'',q[2]));
  for(const a in tp){const q=tp[a],b=buyuk(q[1]);M.push(k(q[0],a,q[3]>1?`${q[3]} şehirde`:b!==a&&q[0]!=='tez'?b:'',q[2]))}if(ek>=1)M.push(k('cok','Hesapta eksik çıkan','',ek));if(cl>=2)M.push(k('esk','Eşkıyanın aldığı para','',cl));
  const ms=yi+hr+Math.max(0,ek)+(cl>=2?cl:0),tm=Math.max(1,st,ml+ms),p=x=>`${Math.max(0,x/tm*100).toFixed(1)}%`,mz=r.kar<0;
- return[`<div class="mfb"><div class="s"><small>Satış</small><b>${edA(st)}</b></div><i>−</i><div class="m"><small>Masraf</small><b>${edA(ml+ms)}</b></div><i>=</i><div class="${mz?'z':'k'}"><small>${mz?'Zarar':'Eline kalan'}</small><b>${edA(r.kar)}</b></div></div>
+ return[`<div class="mfb"><div class="s"><small>Satış</small><b>${edA(st)}</b></div><i>−</i><div class="m"><small>${cl>=2?'Masraf ve soygun':'Masraf'}</small><b>${edA(ml+ms)}</b></div><i>=</i><div class="${mz?'z':'k'}"><small>${mz?'Zarar':'Eline kalan'}</small><b>${edA(r.kar)}</b></div></div>
  <div class="mfc">${ml>=1?`<u class="a" style="width:${p(ml)}"></u>`:''}<u class="b" style="width:${p(ms)}"></u>${mz?'':`<u class="c" style="width:${p(r.kar)}"></u>`}</div>`,`<h3>Para nereye gitti?</h3><ul class="mfl">${M.join('')||'<li><span><b>Hiç masraf olmadı</b></span></li>'}</ul>
  ${st>=1&&ml<1?'<p>Satılan mal köyünde yapıldı, ona para vermedin.</p>':''}${an>=1?`<p>${edA(an)} altınlık mal da alıp getirdi, o masraf sayılmaz.</p>`:''}`]}
 /* soldaki hikâyede şehrin harcama kartı */

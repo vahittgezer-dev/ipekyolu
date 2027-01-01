@@ -5,13 +5,13 @@ const hlGun=()=>(G.erzak+(typeof yyE==='function'?yyE():0))/Math.max(.01,yem()),
  hlAc=()=>{const g=hlGun();return g<1?2:g<2.5?1:0},hlBit=()=>{const y=hlYor();return y>75?2:y>50?1:0},
  HLY=['Dinç','Yorgun','Bitkin'],HLG=()=>{const g=hlGun();return G.erzak<=0?'Bitti':g<1?'Az kaldı':yolSr(g,1)};
 /* yolun erzağı yeter mi */
-function hlYol(){if(!H.yol)return'';const g=yolUz(H.yol)/hizH()/GUNS;return g>hlGun()?'<u class="k">Erzak yetmez</u>':''}
+function hlYol(){if(!H.yol)return'';const g=yolUz(H.yol)/hizH()/ytAgr()/GUNS;return g>hlGun()?'<u class="k">Erzak yetmez</u>':''}
 /* handa satılan yolluk kaç gün yeter */
 /* erzak adetle alınır, adetle yazılır; kervan kalabalıksa günde daha çoğu yenir (yem()) */
 const gn8=n=>String(Math.max(1,Math.round(abs(n)))),
  /* handa tanesi 1,8 altın */
  erzF=n=>Math.ceil(n*1.8),gunS=g=>yolSr(g,2)+' yola',yemS=()=>{const y=yem();return y<1?'1’den az':y<10?String(Math.round(y*10)/10).replace('.',','):Math.round(y)},yl8=()=>{const n=Math.max(10,Math.ceil(yem()*.5)*10);return{n,f:erzF(n)}},
- yl8Al=async()=>{for(;;){const ye=yyL().length,r=await mkSor({bas:'Erzak al',soz:`Sende ${Math.floor(G.erzak)} erzak var. Bu, ${gunS(hlGun())} yeter.`,ad:'erzak',mx:mkYet(1.8),dug:n=>`${n} erzak al, ${erzF(n)} altın`,alt:n=>gunS(n/Math.max(.01,yem()))+' yeter',ek:ye?[['Yükünden ye',MAL[yyL()[0]].ad]]:[]});if(r?.e===0){await yyKart();continue}if(!r)return;const n=r.n,f=erzF(n);kazan(-f);gid9('yol',f);G.erzak+=n;ses('altin');pop(`+${n} erzak`,'#9df0ab');hud();kaydet()}},
+ yl8Al=async()=>{for(;;){const ye=yyL().length,hk='h'+(G.sehir||'yol'),st=mkDur(hk,MKHN),r=await mkSor({bas:'Erzak al',soz:`Sende ${Math.floor(G.erzak)} erzak var. Bu, ${gunS(hlGun())} yeter. ${st<1?`Hancının erzağı bitti, ${mkDol(hk,MKHN)} sonra ${MKHN/2} erzak olur.`:`Hancıda ${st} erzak var.`}`,ad:'erzak',mx:Math.min(st,mkYet(1.8)),yok:st<1?'Erzak bitti':'',dug:n=>`${n} erzak al, ${erzF(n)} altın`,alt:n=>gunS(n/Math.max(.01,yem()))+' yeter',ek:ye?[['Yükünden ye',MAL[yyL()[0]].ad]]:[]});if(r?.e===0){await yyKart();continue}if(!r)return;const n=r.n,f=erzF(n);kazan(-f);gid9('yol',f);G.erzak+=n;mkDus9(hk,n);ses('altin');pop(`+${n} erzak`,'#9df0ab');hud();kaydet()}},
  han8=()=>`${hanF()} altın. ${G.as.length+1} kişi, ${G.hay.length} hayvan`;
 /* ---------- soldaki iki gösterge ---------- */
 let HL0K='';

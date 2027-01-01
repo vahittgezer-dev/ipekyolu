@@ -6,7 +6,7 @@ const pcY=t=>{if(PC&&typeof t==='string')for(const[a,b]of PCL)if(t.includes(a))t
 {const k=kart;kart=(b,s,...r)=>k(b,pcY(s),...r);const p=pop;pop=(t,...r)=>p(pcY(t),...r);const i=ipucu;ipucu=()=>pcY(i());const h=haritaAdim;haritaAdim=dt=>{const x=(TUS.d?1:0)-(TUS.a?1:0),z=(TUS.s?1:0)-(TUS.w?1:0);if((x||z)&&!kilit&&$('panel').hidden){H.takip=false;H.px+=x*H.D*dt*.9;H.pz+=z*H.D*dt*.9}h(dt)}}
 /* şu an basılabilecek düğmeler: [tuş, düğme] */
 const grn=e=>e&&!e.hidden&&e.offsetParent!==null;
-const ESCY=/^(ayrıl|vazgeç|kapat|geri|sonra|geç$|çık|hayır|kalsın|uzaklaş|bitti|dön|yok|başka|istemem|boş ver|eyvallah|hoşça|sağ ol|gerek yok|devam et$|çarşıya karış|şehirde kal)/i;
+const ESCY=/^(ayrıl|vazgeç|kapat|geri|sonra|geç$|çık|hayır|kalsın|uzaklaş|bitti|dön|yok|başka|istemem|boş ver|eyvallah|hoşça|sağ ol|gerek yok|devam et$|çarşıya karış|şehirde kal|kalk$|seyredeyim)/i;
 /* bulunduğun yerden çıkaran düğmeler (köye dön, yola dön, dışarı çık, geri çekil): E'ye hiç gelmez, kendi tuşu G'dir. Yoksa konuşacağın kişiden bir adım uzaklaşınca E seni köye yolluyordu (3101O) */
 const tusCk=b=>/^(kydon|hicik|yoladon|cekil|kvkp)$/.test(b.dataset.a)||b.dataset.a==='eylem'&&/^(kapi|hicik)$/.test(yakin?.id||'');
 /* az önce yanında olduğun kişi: E'ye bir adım geç basılsa da onunla konuşulur */
@@ -18,7 +18,7 @@ function tusL(){const L=[],kp=$('panel');if(!kp.hidden){[...kp.querySelectorAll(
   for(const[k,b]of[['Boşluk',$('mhc')],['Q',m.querySelector('.mse [data-a=mok]')],['M',$('ehm')],['Esc',$('ehb')?.querySelector('button')||$('mcx')]])if(grn(b))L.push([k,b]);if(L.length)return L}
  let l=[];const kv=grn($('kart'));if(kv)l=[...$('kart').querySelectorAll('button:not(.hy):not(.hkp)')];else if(GR){for(const k of['gdg'])if(grn($(k)))l.push($(k));if(grn($('secim')))l.push(...$('secim').querySelectorAll('button'));if(grn($('gec')))L.push(['Esc',$('gec')])}else l=[...($('hgt')?.querySelectorAll('button[data-a=git],button[data-a=hdk]')||[]),...$('sag').querySelectorAll('button'),...$('yan').querySelectorAll('[data-a=hiz]')];
  l=l.filter(grn);const bs=l.filter(b=>/^(tut|bas)$/.test(b.dataset.a));for(const b of bs)L.push(['Boşluk',b]);l=l.filter(b=>!bs.includes(b));if(!kv&&!GR){const ck=l.filter(b=>!b.disabled&&tusCk(b));if(ck[0])L.push(['G',ck[0]]);l=l.filter(b=>!ck.includes(b))}
- const ac=l.filter(b=>!b.disabled&&b.dataset.a!=='hiz'),e=ac.find(b=>b.classList.contains('nar'))||(ac.length===1&&!bs.length?ac[0]:null);if(e)L.push(['E',e]);const q=ac.slice().reverse().find(b=>b!==e&&(b.dataset.a==='pz:cik'||b.dataset.a==='hdk'||ESCY.test(b.textContent.trim().toLocaleLowerCase('tr'))))||kv&&$('kart').querySelector('.hkp');if(q)L.push(['Esc',q]);
+ const ac=l.filter(b=>!b.disabled&&b.dataset.a!=='hiz'),e=ac.find(b=>b.classList.contains('nar'))||ac.find(b=>b.dataset.a==='pz:kabul')||(ac.length===1&&!bs.length?ac[0]:null);if(e)L.push(['E',e]);const q=ac.slice().reverse().find(b=>b!==e&&(b.dataset.a==='pz:cik'||b.dataset.a==='hdk'||ESCY.test(b.textContent.trim().toLocaleLowerCase('tr'))))||kv&&$('kart').querySelector('.hkp');if(q)L.push(['Esc',q]);else if(kv&&e&&ac.length===1)L.unshift(['Esc',e]);
  let n=0;for(const b of l)if(b!==e&&b!==q&&++n<10&&!b.disabled)L.push([''+n,b]);
  if(!kv&&!GR&&!kilit){if(mod==='sehir'&&grn($('pus')))L.push(['M',$('pus')]);if(!$('dug').hidden)for(const[k,i]of[['Q','dcan'],['C','dkis'],['F','zaman']])if($(i))L.push([k,$(i)])}return L}
 function tusYaz(){if(!PC)return;const y=new Map(tusL().map(([k,b])=>[b,k]));for(const b of document.querySelectorAll('#oyun [data-t],#kart [data-t],#panel [data-t],#gdg,#secim [data-t],#gec'))if(!y.has(b)&&b.dataset.t)delete b.dataset.t;for(const[b,k]of y)if(b&&b.dataset.t!==k)b.dataset.t=k;
@@ -37,6 +37,8 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const ya
  if(y){TUS[y]=1;const p=$('panel');if(!p.hidden){if(y==='w'||y==='s')p.querySelector('.icrk')?.scrollBy({top:y==='s'?90:-90});else if(!e.repeat){const l=[...p.querySelectorAll('[role=tab]')],i=l.findIndex(b=>b.getAttribute('aria-selected')==='true')+(y==='d'?1:-1);l[i]?.click()}return}
   if(grn($('kart'))){const r=$('kart').querySelector('input[type=range]');if(r&&(y==='a'||y==='d')){if(e.target===r&&c.startsWith('Arrow'))return;r.value=+r.value+(y==='d'?1:-1)*(+r.step||1)*(e.shiftKey?10:1);r.dispatchEvent(new Event('input',{bubbles:true}))}else if(y==='w'||y==='s')$('kart').scrollBy({top:y==='s'?70:-70})}return}
  if(e.repeat)return;
+ /* büyük pencereler (görevler, ordu, silahlık, ok): Esc bir geri gider, ilk sayfadaysa kapatır (3101V) */
+ if(k==='Esc'&&$('grv')&&$('panel').hidden&&!grn($('kart'))&&!GR){const b=$('grv').querySelector('header button,[data-a="asx:geri"],[data-a="asx:kapat"],[data-a=grkap]');if(grn(b)){b.click();return}}
  if(!/^[MQCF]$/.test(k)){if(BKS){if(BKS.t>.5)BKS.r();return}if(KG&&!GR){if(KG.t>.4)girBit();return}}
  if(OY?.sec&&OY.ph==='sec'&&/[123]/.test(k)){const s=[0,1,2].map(i=>[izdus((i-1)*.46,.86,1.32)[0],i]).sort((a,b)=>a[0]-b[0]);OY.sec(s[k-1][1]);return}
  if(k==='Esc'&&!$('panel').hidden)return EY.panel();if(!$('panel').hidden&&/^[QCF]$/.test(k))return EY.dug({Q:'canta',C:'kisi',F:'defter'}[k]);
