@@ -542,3 +542,20 @@ u.kpl{text-decoration:none;color:#b8143a;font-weight:800}
 #kks .gr small.iss{font-weight:700;color:#3f6b1f}
 #oyun.kkv #hbk,#oyun:has(#kart:not([hidden])) #hbk,#oyun:has(#panel:not([hidden])) #hbk{display:none!important}
 #kks .gr button em{flex-wrap:wrap;justify-content:center;gap:0 5px;white-space:normal;max-width:100%}
+
+/* köyün hesabı (3101T) */
+.hs9{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hsk{background:#fffaf0;border:2px solid #d0a968;border-radius:13px;padding:7px 10px;min-width:0}.hsk h5,#kks .hsb{margin:0 0 3px;font:400 18px/1.15 Lalezar,sans-serif;color:#7a4524}.hsk h5.h2{margin-top:8px}#kks .hsb{margin:10px 0 5px}
+.hsr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;font:600 14.5px/1.25 Vazirmatn,sans-serif;color:#3a1c0c}.hsr em{font:400 19px/1 Lalezar,sans-serif;white-space:nowrap}.hsr.i em{color:#0b6b3a}.hsr.k em{color:#b8143a}.hsr.t{border-top:2px solid #e0c590;margin-top:3px;padding-top:4px}.hsr.t em{font-size:22px}.hsa{margin-top:8px}
+.hsn,.hso{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:13px;padding:8px 11px;margin:8px 0;font:600 15px/1.3 Vazirmatn,sans-serif;color:#3a1c0c;background:#e6f2d8;border:2px solid #6fa65a}.hsn.k,.hso.k{background:#fde6df;border-color:#d0506a}.hsn span{flex:1}.hsn button{flex:none;min-height:40px;padding:0 14px;font-size:16px}.hso{margin:0 0 9px}.hso em{font:400 24px/1 Lalezar,sans-serif;color:#0b6b3a}.hso.k em{color:#b8143a}.hsp{margin:0;font:600 13px/1.35 Vazirmatn,sans-serif;color:#7a5a3a}
+#kku .hsu{font:600 12px/1 Vazirmatn,sans-serif;margin-left:5px;opacity:.95}
+@media(max-width:560px){.hs9{grid-template-columns:1fr}}
+#kks{max-height:calc(100% - 116px);overflow-y:auto}#kks .bs{position:sticky;top:-10px;z-index:2;background:#fbf0d6}.hsr.t.i em{font-size:19px}
+@media(max-height:480px){#kks{max-height:calc(100% - 64px)}}
+/* haberler ve pazarlıkta kırmızı (3101T) */
+#zaman{position:relative}.hbz{position:absolute;right:-5px;top:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d01f3c;border:2px solid #fff;color:#fff;font:700 12px/16px Vazirmatn,sans-serif;text-align:center}
+.hb.hb9 em{width:92px}.hb.hb9.yn{background:#ffe7a8;border-radius:9px;padding:8px}.hb.hb9.yn span{font-weight:700}
+.tkb em.krm{background:#c3142f;color:#fff;border-radius:12px;padding:1px 12px 0;box-shadow:0 0 0 2px #fff6,0 0 14px #ff3b55}.cub-o span.krm{background:#c3142f;color:#fff}
+/* miktar çubuğu (3101T) */
+.mk9{width:100%}.mkb{display:flex;align-items:center;justify-content:center;gap:9px;margin:2px 0 4px}.mkb b{font:400 24px/1 Lalezar,sans-serif;color:#7a4524}#mkn{width:124px;height:50px;box-sizing:border-box;text-align:center;font:400 34px/1 Lalezar,sans-serif;color:#a01030;background:#fffaf0;border:2px solid #d0a968;border-radius:12px;appearance:textfield;-moz-appearance:textfield}#mkn::-webkit-inner-spin-button{display:none}
+.mke{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 15px/1.2 Vazirmatn,sans-serif;color:#7a5a3a}.mke>span:first-child{width:96px;padding-left:18px;box-sizing:border-box}.mke button{min-height:38px;padding:0 12px;font-size:15px;margin:0;width:auto}#pzn{width:100%;height:34px;margin:2px 0 0;accent-color:#a01030}
+#kart.mkk .sat{display:block}

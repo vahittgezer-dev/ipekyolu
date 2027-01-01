@@ -11,7 +11,7 @@ function hlYol(){if(!H.yol)return'';const g=yolUz(H.yol)/hizH()/GUNS;return g>hl
 const gn8=n=>String(Math.max(1,Math.round(abs(n)))),
  /* handa tanesi 1,8 altın */
  erzF=n=>Math.ceil(n*1.8),gunS=g=>yolSr(g,2)+' yola',yemS=()=>{const y=yem();return y<1?'1’den az':y<10?String(Math.round(y*10)/10).replace('.',','):Math.round(y)},yl8=()=>{const n=Math.max(10,Math.ceil(yem()*.5)*10);return{n,f:erzF(n)}},
- yl8Al=async()=>{for(;;){const N=yem()>6?[20,50,100]:[10,20,50],c=await kart('Erzak al',`Sende ${Math.floor(G.erzak)} erzak var. Bu, ${gunS(hlGun())} yeter.`,[...N.map(n=>[`${n} erzak`,`${erzF(n)} altın, ${gunS(n/Math.max(.01,yem()))} yeter`,n===N[1]?'nar':'alt',G.altin<erzF(n)]),...(yyL().length?[['Yükünden ye',MAL[yyL()[0]].ad,'']]:[]),['Tamam','','alt']],[],'ikl');if(c===N.length&&yyL().length){await yyKart();continue}if(c>=N.length||c<0)return;const n=N[c],f=erzF(n);kazan(-f);gid9('yol',f);G.erzak+=n;ses('altin');pop(`+${n} erzak`,'#9df0ab');hud();kaydet()}},
+ yl8Al=async()=>{for(;;){const ye=yyL().length,r=await mkSor({bas:'Erzak al',soz:`Sende ${Math.floor(G.erzak)} erzak var. Bu, ${gunS(hlGun())} yeter.`,ad:'erzak',mx:mkYet(1.8),dug:n=>`${n} erzak al, ${erzF(n)} altın`,alt:n=>gunS(n/Math.max(.01,yem()))+' yeter',ek:ye?[['Yükünden ye',MAL[yyL()[0]].ad]]:[]});if(r?.e===0){await yyKart();continue}if(!r)return;const n=r.n,f=erzF(n);kazan(-f);gid9('yol',f);G.erzak+=n;ses('altin');pop(`+${n} erzak`,'#9df0ab');hud();kaydet()}},
  han8=()=>`${hanF()} altın. ${G.as.length+1} kişi, ${G.hay.length} hayvan`;
 /* ---------- soldaki iki gösterge ---------- */
 let HL0K='';
