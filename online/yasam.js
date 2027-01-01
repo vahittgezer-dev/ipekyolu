@@ -7,8 +7,8 @@
 const yvKas=s=>!!SEH[s]?.k,YVT={koy:'köy',kasaba:'kasaba',han:'kervansaray',oba:'oba',vaha:'vaha',dergah:'dergâh'};
 /* satıcı sözleri şehrin hâline bakar: kasaba en yakın şehrin hâlini ödünç alır, kayda geçmez */
 function yvTam(s){const y=KASABA[s].pl,gz=(o,v)=>Object.defineProperty(o,s,{value:v,enumerable:false,writable:true,configurable:true});se(y);gz(G.se,{...se(y)});gz(G.sn,{...G.sn[y]});gz(G.ulke,G.ulke[y]);for(const m in MAL){if(MAL[m].z)continue;G.dal[s+m]??=.9+Math.random()*.2;const e=G.stk[s]??={};if(e[m]==null)e[m]=yvMax(s,m)}}
-const yvMax=(s,m)=>SEH[s].u[m]?ri(4,6):SEH[s].i[m]?0:ri(0,1);
-{const _g=pzTik;pzTik=function(d){_g(d);for(const s in KASABA){if(!G.stk[s])continue;for(const m in MAL){const k=s+m;if(G.dal[k]==null)continue;G.dal[k]=kl(G.dal[k]+(1-G.dal[k])*.16+(Math.random()-.5)*.1,.6,1.4);if(SEH[s].u[m]&&G.stk[s][m]<5&&Math.random()<.6)G.stk[s][m]++}}}}
+const yvMax=(s,m)=>SEH[s].u[m]?ri(10,16):SEH[s].i[m]?ri(0,2):ri(1,4);
+{const _g=pzTik;pzTik=function(d){_g(d);for(const s in KASABA){if(!G.stk[s])continue;for(const m in MAL){const k=s+m;if(G.dal[k]==null)continue;G.dal[k]=kl(G.dal[k]+(1-G.dal[k])*.16+(Math.random()-.5)*.1,.6,1.4);if(SEH[s].u[m]&&G.stk[s][m]<12&&Math.random()<.6)G.stk[s][m]+=2}}}}
 /* kasabada kazanılan ün yavaş yavaş şehirlere yayılır */
 {const _n=san;san=function(t,v){const s=G.sehir;if(!yvKas(s))return _n(t,v);G.sehir=null;try{_n(t,v)}finally{G.sehir=s}}}
 {const _s=seTic;seTic=function(s,n,f){if(!yvKas(s))_s(s,n,f)}}

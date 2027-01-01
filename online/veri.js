@@ -39,7 +39,7 @@ const amax=a=>ASKT[a.t].can+(a.sv-1)*10+(a.sil?.c||0),pmax=()=>90+G.p.guc*14+G.p
 function yeniOyun(){G={...BI(),altin:240,gun:1,saat:9,erzak:16,p:{xp:0,sv:1,puan:2,guc:0,tic:0,lid:0,yol:0,can:94},sehir:'halep',x:-84,z:-9.6,hay:[hayv('deve')],as:[asker('yaya')],mal:{},gy:{kaftan:0,bas:0,at:0,ortu:0,kilic:0,has:['kaftan0','bas0','at0','ortu0','kilic0']},def:{},gorev:[],dal:{},stk:{},yer:{},grup:[],gor:['halep'],tan:{},ist:{sefer:0,kar:0,yen:0},kus:{},soy:{},ders:0};
  for(const s in SEH){G.stk[s]={};for(const m in MAL){G.dal[s+m]=.88+Math.random()*.24;G.stk[s][m]=stokMax(s,m)}}grupDoldur();while(G.iz.length<7)izEkle()}
 /* 36 mal var: her birinden az bulunur ki büyük kervan tek şehirde dolup taşmasın */
-const stokMax=(s,m)=>MAL[m].e==='H'?MAL[m].f>30&&m!=='sucel'?ri(1,2):ri(3,7):SEH[s].u[m]?ESKM.includes(m)?ri(9,13):ri(3,6):SEH[s].i[m]?ri(0,1):ri(0,2);
+const stokMax=(s,m)=>MAL[m].e==='H'?MAL[m].f>30&&m!=='sucel'?ri(3,5):ri(12,20):SEH[s].u[m]?ESKM.includes(m)?ri(20,28):ri(10,16):SEH[s].i[m]?ri(1,3):ri(3,6);/* 3101N: kullanıcı stoğu az buldu, iki katına çıktı */
 const carpan=(s,m)=>SEH[s].u[m]||SEH[s].i[m]||1.05,fair=(s,m)=>{const b=MAL[m].z?MAL[m].h:m;return MAL[m].f*(MAL[m].z?lp(1,carpan(s,b),.7):carpan(s,b))*(G.dal[s+b]||1)*gunF(s,b)*imzC(s,m)*pazF(s,b)*(typeof mvF==='function'?mvF(b):1)*frFiy(s,b)*(typeof uzF==='function'?uzF(s,b):1)*(typeof knkF==='function'?knkF(s,b):1)*(MAL[m].kl?kpIst(s,m):1)};
 const malEkle=(m,n,f,q=1)=>{const x=G.mal[m]??={n:0,f:0,q:1};x.dg=((x.dg??G.gun)*x.n+G.gun*n)/(x.n+n);x.f=(x.f*x.n+f*n)/(x.n+n);x.q=((x.q||1)*x.n+q*n)/(x.n+n);x.n+=n};
 const yukN=()=>Math.ceil(Object.entries(G.mal).reduce((a,[m,x])=>a+x.n*yer9(m),0)),yukM=()=>Math.max(0,G.hay.reduce((a,x)=>a+HAYV[x.t].k+(x.ek||0),0)+Math.round(4*kes('dokumaheybe'))-(G.cuv?.n||0)-(G.ts?(G.ts.tas||0)+(G.ts.odun||0)+(G.ts.erz||0):0)),asMax=()=>4+G.p.lid*2,ulufe=()=>Math.round(((asYolda()?G.as:[]).reduce((a,x)=>a+ASKT[x.t].u,0)+ydMaas())*(G.p.lid>=3?.75:1)),/* yem: yolda bir günlük yemek, gün uzadıkça artar. yemD: dururken */ yemD=()=>(.5+(G.as.length+ydYan().length)*.22+G.hay.length*.12)*(G.p.yol>=3?.8:1)*(1-.15*kes('camsurahi')),yem=()=>yemD()*GUNS/13.5;
@@ -52,7 +52,7 @@ const gordum=(s,m,k,f)=>{if(MAL[m].z)return;((G.def[s]??={})[m]??={})[k]=Math.ro
    pzTik: her yarım gerçek saatte bir, çarşı ve dünya işler. gunDon: gerçek gün dönünce. gunGec(dinlen): yolda yürüdükçe ya da dinlenince, erzak ve yorgunluk.
    olG(): art arda gelmesin diye sayılan sayaç, yol ve yarım saatlerle artar */
 const olG=()=>Math.floor((G.tk??G.gun)+(G.yz||0)),TKM=18e5;
-function pzTik(){for(const s in SEH)for(const m in MAL){const k=s+m;G.dal[k]=kl(G.dal[k]+(1-G.dal[k])*.16+(Math.random()-.5)*.12,.55,1.5);if(G.stk[s][m]<stokMax(s,m)&&Math.random()<.6)G.stk[s][m]+=SEH[s].u[m]?2:1}
+function pzTik(){for(const s in SEH)for(const m in MAL){const k=s+m;G.dal[k]=kl(G.dal[k]+(1-G.dal[k])*.16+(Math.random()-.5)*.12,.55,1.5);const x9=stokMax(s,m);if(G.stk[s][m]<x9&&Math.random()<.6)G.stk[s][m]+=Math.max(1,Math.round(x9/8))}
  G.kus={};grupDoldur();ulkeGun();if(G.tk%6===0)dkGun()}
 function gunDon(){for(const q of G.gorev)if(!q.bit&&G.gun>q.son){q.bit=2;san('soz',-6);pop('Görev süresi doldu, sözün zedelendi','#ff9aa8')}G.gorev=G.gorev.filter(q=>!q.bit);frGun()}
 /* maaş ve hayvan bakımı: oyun açıkken yarım saatte bir */
