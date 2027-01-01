@@ -1,6 +1,6 @@
 /* Oyunu dışarıya açınca gerekenler: görüş yazma, kayıt yedeği, tam ekran, ana ekrana ekleme.
    Görüş sunucuya gitmez: yazı, oyunun o anki haliyle birlikte WhatsApp'a ya da panoya verilir, ne eklendiği oyuncuya görünür */
-const GRSN='';/* kullanıcının WhatsApp numarası: 905xxxxxxxxx. Boşsa oyuncu kişiyi kendi seçer */const SRUM='3101I',DOKN=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,TEK=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||!!navigator.standalone;
+const GRSN='';/* kullanıcının WhatsApp numarası: 905xxxxxxxxx. Boşsa oyuncu kişiyi kendi seçer */const SRUM='3101J',DOKN=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,TEK=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||!!navigator.standalone;
 let YDP=null,GRD='';addEventListener('beforeinstallprompt',e=>{e.preventDefault();YDP=e});try{navigator.storage?.persist?.().catch?.(()=>{})}catch(e){}
 /* oyunun o anki hali, tek satır */
 function halim(){const u=navigator.userAgent,c=/iPhone/.test(u)?'iPhone':IOS?'iPad':/Android/.test(u)?'Android'+(u.match(/Android ([\d]+)/)?.[1]?' '+u.match(/Android ([\d]+)/)[1]:''):'Bilgisayar',k=GRD?SRM[GRD]?.[0]:MNU?'Ana menü':'';
