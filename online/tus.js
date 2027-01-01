@@ -6,7 +6,7 @@ const pcY=t=>{if(PC&&typeof t==='string')for(const[a,b]of PCL)if(t.includes(a))t
 {const k=kart;kart=(b,s,...r)=>k(b,pcY(s),...r);const p=pop;pop=(t,...r)=>p(pcY(t),...r);const i=ipucu;ipucu=()=>pcY(i());const h=haritaAdim;haritaAdim=dt=>{const x=(TUS.d?1:0)-(TUS.a?1:0),z=(TUS.s?1:0)-(TUS.w?1:0);if((x||z)&&!kilit&&$('panel').hidden){H.takip=false;H.px+=x*H.D*dt*.9;H.pz+=z*H.D*dt*.9}h(dt)}}
 /* şu an basılabilecek düğmeler: [tuş, düğme] */
 const grn=e=>e&&!e.hidden&&e.offsetParent!==null;
-const ESCY=/^(ayrıl|vazgeç|kapat|geri|sonra|geç$|çık|hayır|kalsın|uzaklaş|bitti|dön|yok|başka|istemem|boş ver|eyvallah|hoşça|sağ ol|gerek yok|devam et$|çarşıya karış)/i;
+const ESCY=/^(ayrıl|vazgeç|kapat|geri|sonra|geç$|çık|hayır|kalsın|uzaklaş|bitti|dön|yok|başka|istemem|boş ver|eyvallah|hoşça|sağ ol|gerek yok|devam et$|çarşıya karış|şehirde kal)/i;
 /* bulunduğun yerden çıkaran düğmeler (köye dön, yola dön, dışarı çık, geri çekil): E'ye hiç gelmez, kendi tuşu G'dir. Yoksa konuşacağın kişiden bir adım uzaklaşınca E seni köye yolluyordu (3101O) */
 const tusCk=b=>/^(kydon|hicik|yoladon|cekil|kvkp)$/.test(b.dataset.a)||b.dataset.a==='eylem'&&/^(kapi|hicik)$/.test(yakin?.id||'');
 /* az önce yanında olduğun kişi: E'ye bir adım geç basılsa da onunla konuşulur */
