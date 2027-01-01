@@ -9,7 +9,7 @@ const ssIste=d=>{if(SS.yuk[d])return;SS.yuk[d]=1;const s=document.createElement(
 /* sıkışık veriyi açar. Müzik uzun: bellekte yalnız çalan durur */
 function ssCoz(ad){if(!ak||!SS.ham[ad]||SS.b[ad]||SS.cz?.[ad])return;(SS.cz??={})[ad]=1;const s=atob(SS.ham[ad]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);
  ak.decodeAudioData(u.buffer,b=>{SS.cz[ad]=0;SS.b[ad]=b;if(ad==='kucuk'){/* çözücü başa sessizlik ekleyebilir: baştaki işaret atışından kaymayı bul */const d=b.getChannelData(0);let i=0;while(i<b.sampleRate*.2&&Math.abs(d[i])<.35)i++;SS.kay=i<b.sampleRate*.2?i/b.sampleRate-.05:0}},()=>{SS.cz[ad]=0})}
-function ssAc(){if(!sesli)return 0;try{if(!ak){if(!navigator.userActivation?.hasBeenActive)return 0;ak=new AudioContext()}if(ak.state==='suspended'&&!document.hidden)ak.resume();if(SS.ak!==ak){SS.ak=ak;SS.g=ak.createGain();SS.g.gain.value=1.5;const c=ak.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=4;SS.g.connect(c).connect(ak.destination);SS.o={};SS.m=null;for(const k in SS.ham)ssCoz(k)}ssIste('kucuk');return 1}catch(e){return 0}}
+function ssAc(){if(!sesli)return 0;try{if(!ak){if(!navigator.userActivation?.hasBeenActive)return 0;ak=new AudioContext()}if(ak.state==='suspended'&&!document.hidden)ak.resume();if(SS.ak!==ak){SS.ak=ak;SS.g=ak.createGain();SS.gm=ak.createGain();SS.gk=ak.createGain();SS.g.gain.value=SS.gm.gain.value=SS.gk.gain.value=1.5;const c=ak.createDynamicsCompressor();c.threshold.value=-12;c.ratio.value=4;SS.gm.connect(c);SS.gk.connect(c);SS.g.connect(c).connect(ak.destination);SS.o={};SS.m=null;for(const k in SS.ham)ssCoz(k)}ssIste('kucuk');return 1}catch(e){return 0}}
 for(const t of['pointerdown','keydown','touchend'])addEventListener(t,ssAc,{passive:true,capture:true});
 /* küçük ses: v şiddet, r hız, t gecikme */
 function ssCal(k,v=.5,r=1,t=0,cik){const b=SS.b.kucuk,p=SSP[k];if(!b||!p||!sesli)return null;const s=ak.createBufferSource(),g=ak.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.value=v;s.connect(g).connect(cik||SS.g);s.start(ak.currentTime+t,p[0]+SS.kay,p[1]);return[s,g]}
@@ -20,7 +20,7 @@ function ssOrt(ad,v,s=.7){let o=SS.o[ad];if(!o){if(v<.005)return;if(!SS.b[ad]){s
 function ssMuz(ad,v,dt){let m=SS.m;if(m&&m.ad!==ad){if(SS.ist!==ad){SS.ist=ad;SS.istT=0}SS.istT+=dt;if(SS.istT<(ad==='cecen'||m.ad==='cecen'?.1:1.1)){return}
   const s=m.s,g=m.g,e=m.ad;g.gain.cancelScheduledValues(ak.currentTime);g.gain.setTargetAtTime(0,ak.currentTime,.5);SS.pos[e]=e==='cecen'?0:(m.p+ak.currentTime-m.t0)%m.d;s.onended=null;setTimeout(()=>{try{s.stop();g.disconnect()}catch(x){}if(SS.m?.ad!==e)delete SS.b[e]},2600);m=SS.m=null}
  SS.ist=ad;if(!ad)return;if(!m){if(v<.01)return;if(SS.bek?.ad===ad&&ak.currentTime<SS.bek.t)return;const b=SS.b[ad];if(!b){ssIste(ad);ssCoz(ad);return}
-  const s=ak.createBufferSource(),g=ak.createGain(),p=Math.min(SS.pos[ad]||0,b.duration-8);s.buffer=b;g.gain.value=0;s.connect(g).connect(SS.g);s.start(0,Math.max(0,p));m=SS.m={ad,s,g,v:0,t0:ak.currentTime,p:Math.max(0,p),d:b.duration};s.onended=()=>{if(SS.m!==m)return;SS.m=null;SS.pos[ad]=0;SS.bek={ad,t:ak.currentTime+(ad==='cecen'?0:rr(9,20))};g.disconnect()}}
+  const s=ak.createBufferSource(),g=ak.createGain(),p=Math.min(SS.pos[ad]||0,b.duration-8);s.buffer=b;g.gain.value=0;s.connect(g).connect(SS.gm);s.start(0,Math.max(0,p));m=SS.m={ad,s,g,v:0,t0:ak.currentTime,p:Math.max(0,p),d:b.duration};s.onended=()=>{if(SS.m!==m)return;SS.m=null;SS.pos[ad]=0;SS.bek={ad,t:ak.currentTime+(ad==='cecen'?0:rr(9,20))};g.disconnect()}}
  if(Math.abs(m.v-v)>.004){m.g.gain.setTargetAtTime(v,ak.currentTime,v<m.v?.35:.9);m.v=v}}
 /* yakındaki kalabalık: her kişi uzaklığı kadar sayılır */
 const ssHalk=()=>{let n=0;for(const w of HALK){const d=Math.hypot(w.x-P.x,w.z-P.z);if(d<24)n+=1-d/24}return n};
@@ -54,7 +54,7 @@ function ssPlan(t,oran=1){const s=t.toLocaleLowerCase('tr').replace(/[“”‘�
   let b=j;while(b<s.length&&!'.!?…'.includes(s[b]))b++;const e=(1+.06*sin(j*.8)+(Math.random()-.5)*.05)*(b-j<6?s[b]==='?'?1.14:.93:1)*oran;L.push([z,'h'+u,sl?1:.3,e]);z+=h*(sl?1.25:.45)}
  return{L,s:L.length?L[L.length-1][0]+.25:0}}
 function ssKon(t,kim=''){if(!SSA.kon||!sesli||!t||!SS.b.kucuk||ak.state!=='running')return 0;ssSus();let k=0;for(const c of String(kim))k=(k*31+c.charCodeAt(0))%997;const p=ssPlan(t,.96+(k%9)*.01);if(!p.s)return 0;
- const g=SS.k=ak.createGain();g.gain.value=.38;g.connect(SS.g);for(const[z,h,v,e]of p.L){const q=ssCal(h,0,e,z,g);if(!q)break;const n=ak.currentTime+z,x=SSP[h][1]/e,w=Math.min(.19,x-.01),a=q[1].gain;a.setValueAtTime(0,n);a.linearRampToValueAtTime(v,n+.022);a.setValueAtTime(v,n+w*.45);a.linearRampToValueAtTime(0,n+w)}
+ const g=SS.k=ak.createGain();g.gain.value=.38;g.connect(SS.gk);for(const[z,h,v,e]of p.L){const q=ssCal(h,0,e,z,g);if(!q)break;const n=ak.currentTime+z,x=SSP[h][1]/e,w=Math.min(.19,x-.01),a=q[1].gain;a.setValueAtTime(0,n);a.linearRampToValueAtTime(v,n+.022);a.setValueAtTime(v,n+w*.45);a.linearRampToValueAtTime(0,n+w)}
  SS.kb=ak.currentTime+p.s;return p.s}
 /* kartta yalnız söylenen söz mırıldanır; anlatım sessizdir */
 function ssKart(t){ssSus();const q=[...t.matchAll(/“([^”]*)”?/g)].map(m=>m[1]).join(' ')||(PZ?t:''),s=ssKon(q,KN?.id||'');if(s){SS.krt=1;konusT=KAM.Z+s}}

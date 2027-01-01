@@ -38,7 +38,7 @@ function svHal(){const d={a:0,y:0,k:0};if(mod==='meydan'&&S?.tk&&!S.kur&&!S.sh){
 /* savaş davulu: iki katman aynı anda çalar, kavga kızıştıkça sakin olan yerini serte bırakır */
 let SVSD=null,SVSI=0;
 function svDvl(){const ac=mod==='meydan'&&S?.tk&&!(typeof MNU!=='undefined'&&MNU)&&!GR&&!MZ.cue&&SSA.muz&&!S.sev&&!S.bit;if(SVSD&&SVSD.ak!==ak)SVSD=null;if(!ac){if(SVSD){const q=SVSD;SVSD=null;for(const o of q.L){o.g.gain.setTargetAtTime(0,ak.currentTime,.45);o.s.stop(ak.currentTime+3)}}SVSI=0;return}
- if(!SS.b.dvl1||!SS.b.dvl2){ssCoz('dvl1');ssCoz('dvl2');return}if(!SVSD){const t=ak.currentTime+.08;SVSD={ak,L:['dvl1','dvl2'].map(k=>{const s=ak.createBufferSource(),g=ak.createGain();s.buffer=SS.b[k];s.loop=true;s.loopStart=.3;s.loopEnd=.3+SSH[k];g.gain.value=0;s.connect(g).connect(SS.g);s.start(t,.35);return{s,g}})}}
+ if(!SS.b.dvl1||!SS.b.dvl2){ssCoz('dvl1');ssCoz('dvl2');return}if(!SVSD){const t=ak.currentTime+.08;SVSD={ak,L:['dvl1','dvl2'].map(k=>{const s=ak.createBufferSource(),g=ak.createGain();s.buffer=SS.b[k];s.loop=true;s.loopStart=.3;s.loopEnd=.3+SSH[k];g.gain.value=0;s.connect(g).connect(SS.gm);s.start(t,.35);return{s,g}})}}
  const h=S.kur?0:kl((svHal().k-4)/30+(S.t-(S.hcz??-99)<6?.5:0)+(S.T[0].u[0]?.can<S.T[0].u[0]?.mx*.3?.25:0));SVSI+=(h-SVSI)*(h>SVSI?.12:.03);const v=S.kur?.26:.34;SVSD.L[0].g.gain.setTargetAtTime(v*(1-.65*SVSI),ak.currentTime,.3);SVSD.L[1].g.gain.setTargetAtTime(v*1.15*SVSI,ak.currentTime,.3)}
 {const _d=ssDurum;ssDurum=function(){const d=_d();if(mod==='meydan'&&S?.tk&&!(typeof MNU!=='undefined'&&MNU)&&!GR&&!MZ.cue){d.m='';d.v=0;d.r=.05}return d}}
 /* ---------- hücum ve toplanma: ne dediğin meydanda görünür, duyulur ---------- */
